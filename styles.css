@@ -41,17 +41,26 @@ main {
 }
 
 .plans {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
-  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .plans {
+    grid-template-columns: 1fr;
+  }
 }
 
 .plan {
-  flex: 1 1 220px;
   background: #fff;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 1.5rem;
+}
+
+.plan h2 {
+  margin-top: 0;
 }
 
 .plan .price {
