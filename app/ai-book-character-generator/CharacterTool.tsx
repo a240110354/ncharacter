@@ -1,0 +1,356 @@
+"use client";
+
+import { useMemo, useRef, useState } from "react";
+import {
+  portraitDirections,
+  toolCopy,
+  workedExample,
+} from "../../content/pages/ai-book-character-generator";
+
+type ProfileKey = keyof typeof toolCopy.profileFields;
+
+interface ExtractedTrait {
+  field: ProfileKey;
+  fieldLabel: string;
+  quote: string;
+  inferred: boolean;
+}
+
+const EMPTY_PROFILE: Record<ProfileKey, string> = {
+  name: "",
+  age: "",
+  face: "",
+  hair: "",
+  clothing: "",
+  build: "",
+  accessories: "",
+  vibe: "",
+};
+
+const FIELD_RULES: Array<{ field: ProfileKey; pattern: RegExp }> = [
+  {
+    field: "age",
+    pattern: /\d{1,2}\s*(岁|上下|出头|有余)|少年|青年|中年|壮年|老年|年纪/,
+  },
+  {
+    field: "face",
+    pattern: /眉|眼|眸|瞳|脸颊|脸色|额头|鼻梁|鼻|唇|嘴角|疤|痣|雀斑|皱纹|细纹|酒窝|胎记/,
+  },
+  {
+    field: "hair",
+    pattern: /头发|发丝|长发|短发|卷发|直发|白发|黑发|发色|发髻|髻|辫|刘海|鬓角|鬓/,
+  },
+  {
+    field: "clothing",
+    pattern: /布衫|衬衫|衫|衣|裙|裤|袍|外套|夹克|西装|制服|围巾|帽子|鞋|靴|袖口|领口|裙摆|披着|戴着/,
+  },
+  {
+    field: "accessories",
+    pattern: /手里|手中|攥|握着|拎|提着|挎|背着|拿着|挂着|项链|戒指|手镯|眼镜|饭盒|包袱|口袋|拐杖/,
+  },
+  {
+    field: "build",
+    pattern: /走路|步伐|脚步|肩膀|脊背|身形|身材|高挑|瘦|胖|苗条|健壮|姿态|站在|站着|坐在|蹲|前倾|挺直|驼背/,
+  },
+  {
+    field: "vibe",
+    pattern: /气质|神情|神色|眼神|精气神|疲惫|风尘仆仆|利落|从容/,
+  },
+];
+
+const INFERENCE_MARKERS = /像是|好像|仿佛|似乎|显得|似的|大概|也许|或许|约莫|可能/;
+
+const NO_MATCH_MESSAGE =
+  "没有在原文里找到可提取的外貌线索。试着加入带具体名词和动作的句子（衣物、疤痕、手持物、走路姿态），或者点上面的“填入示例原文”，看看什么样的描写能出结果。";
+
+function extractTraits(passage: string): ExtractedTrait[] {
+  const sentences = passage
+    .split(/[。！？!?；;\n\r]+/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+  const traits: ExtractedTrait[] = [];
+  for (const sentence of sentences) {
+    for (const rule of FIELD_RULES) {
+      if (rule.pattern.test(sentence)) {
+        traits.push({
+          field: rule.field,
+          fieldLabel: toolCopy.profileFields[rule.field],
+          quote: sentence,
+          inferred: INFERENCE_MARKERS.test(sentence),
+        });
+      }
+    }
+  }
+  return traits;
+}
+
+export default function CharacterTool() {
+  const [passage, setPassage] = useState("");
+  const [traits, setTraits] = useState<ExtractedTrait[]>([]);
+  const [hasExtracted, setHasExtracted] = useState(false);
+  const [profile, setProfile] = useState<Record<ProfileKey, string>>({
+    ...EMPTY_PROFILE,
+  });
+  const autoFilledRef = useRef<Record<ProfileKey, string>>({ ...EMPTY_PROFILE });
+  const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
+
+  const updateProfile = (field: ProfileKey, value: string) => {
+    setProfile((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleLoadExample = () => {
+    setPassage(workedExample.passage);
+  };
+
+  const handleExtract = () => {
+    const found = extractTraits(passage);
+    const grouped = new Map<ProfileKey, string[]>();
+    for (const trait of found) {
+      const bucket = grouped.get(trait.field);
+      if (bucket) {
+        bucket.push(trait.quote);
+      } else {
+        grouped.set(trait.field, [trait.quote]);
+      }
+    }
+    const nextProfile = { ...profile };
+    const updates: Partial<Record<ProfileKey, string>> = {};
+    for (const [field, quotes] of grouped) {
+      const merged = quotes.join("；");
+      const untouched =
+        profile[field].trim() === "" ||
+        profile[field] === autoFilledRef.current[field];
+      if (untouched) {
+        nextProfile[field] = merged;
+        updates[field] = merged;
+      }
+    }
+    autoFilledRef.current = { ...autoFilledRef.current, ...updates };
+    setTraits(found);
+    setProfile(nextProfile);
+    setHasExtracted(true);
+  };
+
+  const portraitPrompts = useMemo(() => {
+    const value = (field: ProfileKey) => profile[field].trim();
+    const name = value("name");
+    const title = name ? `角色「${name}」` : "角色";
+    const join = (parts: Array<string | false>) =>
+      parts.filter((part): part is string => Boolean(part)).join("；");
+
+    const realistic = join([
+      value("age") && `${title}，${value("age")}`,
+      value("face") && `面部：${value("face")}`,
+      value("hair") && `发型发色：${value("hair")}`,
+      value("clothing") && `衣着（保留材质细节）：${value("clothing")}`,
+      value("accessories") && `随身物件：${value("accessories")}`,
+      value("vibe") && `整体气质：${value("vibe")}`,
+      "写实风格肖像，自然光，清晰的面部细节，背景克制",
+    ]);
+    const sketch = join([
+      value("face") && `面部：${value("face")}`,
+      value("hair") && `发型：${value("hair")}`,
+      value("build") && `体态：${value("build")}`,
+      "黑白线稿、概念草图风格，只保留结构与轮廓特征，弱化颜色和材质",
+    ]);
+    const scene = join([
+      value("age") && `${title}，${value("age")}`,
+      value("build") && `体态：${value("build")}`,
+      value("clothing") && `衣着：${value("clothing")}`,
+      value("accessories") && `随身物件放在持握位置：${value("accessories")}`,
+      "时代场景插画，人物为画面主体，环境与光线服从原文场景（如码头、风、街巷）",
+    ]);
+    const closeup = join([
+      value("face") && `面部：${value("face")}`,
+      value("hair") && `发型细节：${value("hair")}`,
+      value("vibe") && `神情：${value("vibe")}`,
+      "情绪特写，放大一个表情瞬间（如疤痕随笑意牵动），浅景深，其余元素退到焦外",
+    ]);
+    const prompts = [realistic, sketch, scene, closeup];
+    return portraitDirections.map((direction, index) => ({
+      name: direction.name,
+      prompt: `${prompts[index]}。`,
+    }));
+  }, [profile]);
+
+  const buildSheet = () => {
+    const lines: string[] = ["# 角色设定表", ""];
+    const source = passage.trim();
+    if (source) {
+      lines.push("> 来源段落", "", "```", source, "```", "");
+    }
+    lines.push("## 角色档案", "");
+    for (const key of Object.keys(toolCopy.profileFields) as ProfileKey[]) {
+      lines.push(`- ${toolCopy.profileFields[key]}：${profile[key].trim() || "（未填写）"}`);
+    }
+    lines.push("", "## 外貌特征与原文出处", "");
+    if (traits.length === 0) {
+      lines.push("（尚未提取特征）");
+    } else {
+      traits.forEach((trait, index) => {
+        const mark = trait.inferred
+          ? `${toolCopy.inferenceLabel}：原句含推测语气，请核对`
+          : `${toolCopy.evidenceLabel}：直接引用原文`;
+        lines.push(`${index + 1}. ${trait.fieldLabel}——「${trait.quote}」（${mark}）`);
+      });
+    }
+    lines.push("", "## 四个肖像方向提示词", "");
+    for (const item of portraitPrompts) {
+      lines.push(`### ${item.name}`, "", item.prompt, "");
+    }
+    lines.push(
+      "---",
+      "",
+      "本设定表由 /ai-book-character-generator 的页面工具生成：所有特征均来自粘贴的原文，档案字段以你编辑后的版本为准。",
+    );
+    return lines.join("\n");
+  };
+
+  const handleDownload = () => {
+    const blob = new Blob([buildSheet()], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    const safeName =
+      profile.name
+        .trim()
+        .replace(/[\\/:*?"<>|\s]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "character";
+    anchor.href = url;
+    anchor.download = `${safeName}-角色设定表.md`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleCopy = async (index: number) => {
+    const item = portraitPrompts[index];
+    if (!item) {
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(item.prompt);
+      setCopiedIndex(index);
+      window.setTimeout(() => {
+        setCopiedIndex((current) => (current === index ? null : current));
+      }, 1600);
+    } catch {
+      setCopiedIndex(null);
+    }
+  };
+
+  return (
+    <div className="tool">
+      <div className="tool-step">
+        <div className="tool-step-head">
+          <label htmlFor="tool-passage">{toolCopy.passageLabel}</label>
+          <button type="button" className="tool-ghost-button" onClick={handleLoadExample}>
+            填入示例原文
+          </button>
+        </div>
+        <textarea
+          id="tool-passage"
+          className="tool-passage"
+          rows={7}
+          value={passage}
+          placeholder={toolCopy.passagePlaceholder}
+          onChange={(event) => setPassage(event.target.value)}
+        />
+        <div className="tool-actions">
+          <button type="button" className="tool-primary-button" onClick={handleExtract}>
+            {toolCopy.extractButton}
+          </button>
+          <p className="tool-hint">{toolCopy.extractHint}</p>
+        </div>
+      </div>
+
+      <div className="tool-step">
+        <h3 className="tool-subheading">提取结果</h3>
+        {traits.length === 0 ? (
+          <p className="tool-empty">{hasExtracted ? NO_MATCH_MESSAGE : toolCopy.emptyState}</p>
+        ) : (
+          <ol className="tool-traits">
+            {traits.map((trait, index) => (
+              <li key={`${trait.field}-${index}`} className="tool-trait">
+                <strong>
+                  {index + 1}. {trait.fieldLabel}
+                </strong>
+                {trait.inferred ? <span className="tool-badge">{toolCopy.inferenceLabel}</span> : null}
+                <span className="tool-trait-quote">
+                  <span className="tool-trait-label">{toolCopy.evidenceLabel}：</span>
+                  「{trait.quote}」
+                </span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+
+      <div className="tool-step">
+        <h3 className="tool-subheading">{toolCopy.profileLabel}</h3>
+        <div className="tool-profile">
+          {(Object.keys(toolCopy.profileFields) as ProfileKey[]).map((field) => {
+            const inputId = `tool-profile-${field}`;
+            const fieldLabel = toolCopy.profileFields[field];
+            if (field === "name" || field === "age") {
+              return (
+                <div key={field} className="tool-field">
+                  <label htmlFor={inputId}>{fieldLabel}</label>
+                  <input
+                    id={inputId}
+                    value={profile[field]}
+                    onChange={(event) => updateProfile(field, event.target.value)}
+                  />
+                </div>
+              );
+            }
+            return (
+              <div key={field} className="tool-field">
+                <label htmlFor={inputId}>{fieldLabel}</label>
+                <textarea
+                  id={inputId}
+                  rows={2}
+                  value={profile[field]}
+                  onChange={(event) => updateProfile(field, event.target.value)}
+                />
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="tool-step">
+        <h3 className="tool-subheading">{toolCopy.directionsLabel}</h3>
+        <p className="tool-hint">{toolCopy.compareHint}</p>
+        <div className="tool-directions">
+          {portraitPrompts.map((item, index) => (
+            <div key={item.name} className="tool-direction">
+              <div className="tool-direction-head">
+                <h4>{item.name}</h4>
+                <button
+                  type="button"
+                  className="tool-ghost-button"
+                  onClick={() => handleCopy(index)}
+                >
+                  {copiedIndex === index ? "已复制 ✓" : "复制提示词"}
+                </button>
+              </div>
+              <p className="tool-direction-prompt">{item.prompt}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="tool-step">
+        <div className="tool-actions">
+          <button type="button" className="tool-primary-button" onClick={handleDownload}>
+            {toolCopy.downloadButton}
+          </button>
+          <p className="tool-hint">
+            设定表是 Markdown 纯文本：角色档案、逐条特征与出处、四个方向的提示词都在里面，任何编辑器都能打开。
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
