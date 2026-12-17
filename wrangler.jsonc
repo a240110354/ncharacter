@@ -1,0 +1,26 @@
+{
+  // The site's Worker. It owns POST /api/_site/events (src/worker/index.ts),
+  // so the live route answers there instead of 404.
+  "name": "ncharacter-online",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2025-01-01",
+  // The more-specific route per the Change, so it cannot clash with
+  // whatever serves the rest of ncharacter.online/api/*.
+  "routes": [
+    {
+      "pattern": "ncharacter.online/api/_site/*",
+      "zone_name": "ncharacter.online"
+    }
+  ],
+  // The measurement record's database. The placeholder database_id is
+  // intentional: the deploy agent finds-or-creates the real database of
+  // this name in the owner's account. Never omit or remove this binding.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ncharacter-events",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
