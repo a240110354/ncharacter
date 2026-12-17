@@ -25,12 +25,20 @@ export default function RootLayout({
             <div className="nav-links">
               <Link href="/">Home</Link>
               <Link href="/pricing">Pricing</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
             </div>
           </nav>
         </header>
         <main className="site-main">{children}</main>
         <footer className="site-footer">
           <div className="footer-inner">
+            <nav className="footer-nav" aria-label="Footer">
+              <Link href="/">Home</Link>
+              <Link href="/pricing">Pricing</Link>
+              <Link href="/about">About</Link>
+              <Link href="/contact">Contact</Link>
+            </nav>
             <span>© {new Date().getFullYear()} ncharacter</span>
           </div>
         </footer>
