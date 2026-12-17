@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "character": "人",
+    "pinyin": "rén",
+    "meaning": "person; human",
+    "strokes": 2
+  },
+  {
+    "id": 2,
+    "character": "山",
+    "pinyin": "shān",
+    "meaning": "mountain",
+    "strokes": 3
+  },
+  {
+    "id": 3,
+    "character": "水",
+    "pinyin": "shuǐ",
+    "meaning": "water",
+    "strokes": 4
+  },
+  {
+    "id": 4,
+    "character": "火",
+    "pinyin": "huǒ",
+    "meaning": "fire",
+    "strokes": 4
+  },
+  {
+    "id": 5,
+    "character": "木",
+    "pinyin": "mù",
+    "meaning": "wood; tree",
+    "strokes": 4
+  }
+]
