@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import LlmChat from "../components/llm-chat";
+
 export const metadata: Metadata = {
   title: "Home",
   description:
@@ -24,6 +26,15 @@ export default function HomePage() {
             Get in touch
           </Link>
         </div>
+      </section>
+
+      <section aria-labelledby="assistant">
+        <h2 id="assistant">Try the assistant</h2>
+        <p className="muted">
+          Ask a question about ncharacter and the assistant answers right on
+          this page.
+        </p>
+        <LlmChat />
       </section>
 
       <section aria-labelledby="what-we-do">
