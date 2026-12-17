@@ -104,18 +104,22 @@ export default function CharacterTool() {
 
   const handleExtract = () => {
     const found = extractTraits(passage);
-    const grouped = new Map<ProfileKey, string[]>();
+    const grouped: Partial<Record<ProfileKey, string[]>> = {};
     for (const trait of found) {
-      const bucket = grouped.get(trait.field);
+      const bucket = grouped[trait.field];
       if (bucket) {
         bucket.push(trait.quote);
       } else {
-        grouped.set(trait.field, [trait.quote]);
+        grouped[trait.field] = [trait.quote];
       }
     }
     const nextProfile = { ...profile };
     const updates: Partial<Record<ProfileKey, string>> = {};
-    for (const [field, quotes] of grouped) {
+    for (const field of Object.keys(grouped) as ProfileKey[]) {
+      const quotes = grouped[field];
+      if (!quotes) {
+        continue;
+      }
       const merged = quotes.join("；");
       const untouched =
         profile[field].trim() === "" ||
