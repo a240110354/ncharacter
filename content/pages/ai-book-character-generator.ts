@@ -39,9 +39,9 @@ export interface Section {
 }
 
 export const pageMeta = {
-  title: "AI 小说角色生成器 · 从一段描写到完整角色档案",
+  title: "AI 小说角色生成器 · AI Book Character Generator",
   description:
-    "粘贴一段人物描写，逐条提取外貌特征并回指原文，生成可编辑的角色档案，比较四张肖像方向并下载角色设定表。",
+    "粘贴一段人物描写，逐条提取外貌特征并回指原文，生成可编辑的角色档案，比较四张肖像方向并下载角色设定表。这个 ai book character generator 也可以当作 ai novel character generator、book character creator 或 novel character generator 使用：免费、无需注册，整份角色档案都在你的浏览器里生成。",
 } as const;
 
 export const toolCopy = {
