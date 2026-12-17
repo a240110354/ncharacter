@@ -4,9 +4,12 @@ import { useEffect } from "react";
 
 import { siteSettings } from "@/lib/site-settings";
 
+// Optional members: `window` carries neither, and required members made
+// `window as GtagWindow` a TS2352 conversion error (the types did not
+// sufficiently overlap), which broke the build.
 type GtagWindow = Window & {
-  dataLayer: unknown[];
-  gtag: (...args: unknown[]) => void;
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
 };
 
 // Renders nothing. On the production build only, this appends every
@@ -23,12 +26,18 @@ export default function AnalyticsTags() {
     const { analyticsTags } = siteSettings;
 
     if (analyticsTags.ga4) {
-      w.dataLayer = w.dataLayer || [];
-      w.gtag = function () {
-        w.dataLayer.push(arguments);
+      // The GA4 bootstrap: one queue on window, gtag pushing each call's
+      // arguments into it, then the loader script. The locals hold the exact
+      // array reference gtag.js reads later, and keep the optional window
+      // members from ever being read as undefined.
+      const dataLayer = w.dataLayer || [];
+      w.dataLayer = dataLayer;
+      const gtag: (...args: unknown[]) => void = function () {
+        dataLayer.push(arguments);
       };
-      w.gtag("js", new Date());
-      w.gtag("config", analyticsTags.ga4);
+      w.gtag = gtag;
+      gtag("js", new Date());
+      gtag("config", analyticsTags.ga4);
 
       const ga4Script = document.createElement("script");
       ga4Script.src = "https://www.googletagmanager.com/gtag/js?id=" + analyticsTags.ga4;
