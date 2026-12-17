@@ -31,9 +31,11 @@ function isRateLimited(key: string): boolean {
   const now = Date.now();
   if (rateBuckets.size > 5000) {
     // Light sweep so abandoned clients cannot grow the map unboundedly.
-    for (const [existingKey, bucket] of rateBuckets) {
+    // forEach instead of for...of: direct Map iteration fails type-check
+    // under this project's TypeScript target (no downlevel iteration).
+    rateBuckets.forEach((bucket, existingKey) => {
       if (bucket.resetAt <= now) rateBuckets.delete(existingKey);
-    }
+    });
   }
   const bucket = rateBuckets.get(key);
   if (!bucket || bucket.resetAt <= now) {
