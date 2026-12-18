@@ -208,12 +208,12 @@ export const faq: FaqItem[] = [
   {
     question: "能处理中文和英文小说里的描写吗？",
     answer:
-      "能。工具在浏览器中按中英文关键词逐句匹配，识别衣着、疤痕、动作和随身物件等常见线索。出处保留输入语言，不会翻译句子。隐喻、罕见词和人物指代需要你自己核对。",
+      "能。工具在浏览器中按中英文关键词逐句匹配，识别衣着、疤痕、动作和随身物件等常见线索。出处保留输入语言，不会翻译句子。隐喻、罕见词和人物指代需要你自己核对。 In other words, this novel character generator treats your draft as source evidence rather than raw material to rewrite.",
   },
   {
     question: "需要会写绘图提示词吗？",
     answer:
-      "不需要。粘贴普通的人物描写，核对提取结果后，工具会按档案字段自动组合四段可复制的肖像提示词。这里提供的是文字方向，不是四张生成图片。",
+      "不需要。粘贴普通的人物描写，核对提取结果后，工具会按档案字段自动组合四段可复制的肖像提示词。这里提供的是文字方向，不是四张生成图片。 What sets this page apart from a one-box AI novel character generator is that every prompt is assembled from an editable profile you can revise before downloading.",
   },
   {
     question: "修改角色档案会改变原文出处吗？",
@@ -223,7 +223,7 @@ export const faq: FaqItem[] = [
   {
     question: "一段描写太短，提取不出几条特征怎么办？",
     answer:
-      "没有最低特征数量要求。可以先保留已有线索，让缺少依据的字段留空。也可以补充包含衣物、五官或动作的原句，再重新提取。工具会保留手动填写的非空字段，换人物时请先清除不再适用的内容。",
+      "没有最低特征数量要求。可以先保留已有线索，让缺少依据的字段留空。也可以补充包含衣物、五官或动作的原句，再重新提取。工具会保留手动填写的非空字段，换人物时请先清除不再适用的内容。 Even two or three concrete sentences are enough for this book character creator to return a quotable, editable profile.",
   },
   {
     question: "下载的角色设定表是什么格式，能给团队用吗？",
@@ -252,7 +252,7 @@ export const sections: Section[] = [
     heading: "从一段真实描写到角色档案的完整示例",
     paragraphs: [
       "下面用一段小说白描演示从原文到档案的完整过程。点击首屏的“填入示例原文”，就能用同一段文字操作。",
-      "In this example, a woman stands on a windy pier. Her scarf, worn cuffs and chipped lunchbox give the reader a concrete image before the narrator says anything about her personality. The book character generator groups the matching sentences by field. The edited profile below shows how to turn those sentences into concise notes without losing the original evidence.",
+      "In this example, a woman stands on a windy pier. Her scarf, worn cuffs and chipped lunchbox give the reader a concrete image before the narrator says anything about her personality. This AI book character generator groups the matching sentences by field. The edited profile below shows how to turn those sentences into concise notes without losing the original evidence.",
       "Look closely at the scar beside her left eyebrow. Its location is useful for keeping her appearance consistent across chapters. The way it moves when she smiles is useful for a close portrait. Both details come from the same sentence, but they serve different purposes. Keep both in the face field rather than reducing the description to a generic scar.",
     ],
   },
