@@ -60,20 +60,30 @@ const FIELD_RULES: Array<{ field: ProfileKey; pattern: RegExp }> = [
   },
 ];
 
-const INFERENCE_MARKERS = /像是|好像|仿佛|似乎|显得|似的|大概|也许|或许|约莫|可能/;
+const ENGLISH_FIELD_RULES: Partial<Record<ProfileKey, RegExp>> = {
+  age: /\b(?:\d{1,3}[- ]years?[- ]old|aged? \d{1,3}|teenager|young adult|middle-aged|elderly|(?:early|mid|late)[ -]?(?:twenties|thirties|forties|fifties|sixties|seventies))\b/i,
+  face: /\b(?:eyes?|eyebrows?|brows?|cheeks?|cheekbones?|forehead|nose|lips?|chin|jawline|scars?|freckles|wrinkles?|dimples?|birthmarks?)\b/i,
+  hair: /\b(?:hair|haircut|hairstyle|curls?|braids?|ponytail|bun|bangs|beard|moustache|mustache)\b/i,
+  clothing: /\b(?:shirts?|coats?|jackets?|dresses|dress|skirts?|trousers|pants|robes?|scarves|scarf|uniforms?|boots?|shoes?|sleeves?|cuffs?|collars?|hats?)\b/i,
+  accessories: /\b(?:holding|carrying|clutching|necklaces?|rings?|bracelets?|glasses|bags?|canes?|lunchboxes?|lunchbox|lockets?)\b/i,
+  build: /\b(?:tall|short stature|slender|stocky|lean|muscular|shoulders?|posture|stride|walks?|walked|stooped|hunched|upright)\b/i,
+  vibe: /\b(?:expression|gaze|weary|tired|calm|composed|stern|restless)\b/i,
+};
+
+const INFERENCE_MARKERS = /像是|好像|仿佛|似乎|显得|似的|大概|也许|或许|约莫|可能|\b(?:perhaps|maybe|probably|seems?|seemed|appears?|appeared|as if|as though|might)\b/i;
 
 const NO_MATCH_MESSAGE =
   "没有在原文里找到可提取的外貌线索。试着加入带具体名词和动作的句子（衣物、疤痕、手持物、走路姿态），或者点上面的“填入示例原文”，看看什么样的描写能出结果。";
 
 function extractTraits(passage: string): ExtractedTrait[] {
   const sentences = passage
-    .split(/[。！？!?；;\n\r]+/)
+    .split(/[。！？!?；;\n\r]+|\.(?=\s|$)/)
     .map((sentence) => sentence.trim())
     .filter(Boolean);
   const traits: ExtractedTrait[] = [];
   for (const sentence of sentences) {
     for (const rule of FIELD_RULES) {
-      if (rule.pattern.test(sentence)) {
+      if (rule.pattern.test(sentence) || ENGLISH_FIELD_RULES[rule.field]?.test(sentence)) {
         traits.push({
           field: rule.field,
           fieldLabel: toolCopy.profileFields[rule.field],
@@ -100,8 +110,27 @@ export default function CharacterTool() {
     setProfile((prev) => ({ ...prev, [field]: value }));
   };
 
+  const updatePassage = (value: string) => {
+    setPassage(value);
+    if (hasExtracted) {
+      setTraits([]);
+      setHasExtracted(false);
+      const previous = autoFilledRef.current;
+      setProfile((current) => {
+        const next = { ...current };
+        for (const field of Object.keys(previous) as ProfileKey[]) {
+          if (current[field] === previous[field]) {
+            next[field] = "";
+          }
+        }
+        return next;
+      });
+      autoFilledRef.current = { ...EMPTY_PROFILE };
+    }
+  };
+
   const handleLoadExample = () => {
-    setPassage(workedExample.passage);
+    updatePassage(workedExample.passage);
   };
 
   const handleExtract = () => {
@@ -288,7 +317,7 @@ export default function CharacterTool() {
           rows={7}
           value={passage}
           placeholder={toolCopy.passagePlaceholder}
-          onChange={(event) => setPassage(event.target.value)}
+          onChange={(event) => updatePassage(event.target.value)}
         />
         <div className="tool-actions">
           <button type="button" className="tool-primary-button" onClick={handleExtract}>
