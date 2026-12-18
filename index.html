@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一句话，生成你的角色</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #ffd43b;
+    color: #1f2430;
+    font-family: system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    display: flex;
+    justify-content: center;
+  }
+  main {
+    width: 100%;
+    max-width: 620px;
+    padding: 28px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  header { text-align: center; }
+  h1 { margin: 0 0 6px; font-size: 30px; line-height: 1.25; }
+  .tagline { margin: 0; font-size: 15px; }
+  .hero-art {
+    display: block;
+    width: 200px;
+    max-width: 55%;
+    height: auto;
+    margin: 0 auto;
+  }
+  label { font-size: 15px; font-weight: 700; }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 104px;
+    margin-top: 8px;
+    padding: 12px 14px;
+    font: inherit;
+    color: #1f2430;
+    background: #fffdf4;
+    border: 2px solid #1f2430;
+    border-radius: 12px;
+    resize: vertical;
+  }
+  textarea:focus-visible { outline: 3px solid #1f2430; outline-offset: 2px; }
+  button {
+    width: 100%;
+    padding: 14px 24px;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fffdf4;
+    background: #1f2430;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  button:hover { background: #2a3242; }
+  button:focus-visible { outline: 3px solid #1f2430; outline-offset: 3px; }
+  @media (max-width: 480px) {
+    main { padding: 20px 16px 28px; gap: 12px; }
+    h1 { font-size: 25px; }
+    .tagline { font-size: 14px; }
+    .hero-art { width: 140px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>一句话，生成你的角色</h1>
+    <p class="tagline">写下角色描述，快速得到专属角色。</p>
+  </header>
+  <img class="hero-art" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 190'%3E%3Crect x='8' y='14' width='244' height='162' rx='24' fill='%23ffffff'/%3E%3Ccircle cx='130' cy='92' r='54' fill='%23ffe08a' stroke='%231f2430' stroke-width='6'/%3E%3Crect x='116' y='30' width='28' height='16' rx='8' fill='%231f2430'/%3E%3Ccircle cx='112' cy='84' r='7' fill='%231f2430'/%3E%3Ccircle cx='148' cy='84' r='7' fill='%231f2430'/%3E%3Cpath d='M112 108 Q130 124 148 108' fill='none' stroke='%231f2430' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" alt="角色形象插图" width="260" height="190">
+  <section>
+    <label for="character-description">角色描述</label>
+    <textarea id="character-description" name="character-description" placeholder="例如：一位爱穿蓝色斗篷、说话温柔的小魔法师"></textarea>
+  </section>
+  <button type="button">开始生成</button>
+</main>
+</body>
+</html>
