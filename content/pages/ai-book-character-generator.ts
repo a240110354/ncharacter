@@ -39,7 +39,7 @@ export interface Section {
 }
 
 export const pageMeta = {
-  title: "Book Character Generator · 从小说描写到角色档案",
+  title: "Book Character Generator: From Passage to Profile",
   description:
     "Use this AI book character generator to extract appearance clues with source quotes, edit a character profile, compare four portrait prompts and download a character sheet.",
 } as const;
@@ -67,7 +67,7 @@ export const toolCopy = {
     accessories: "随身物件",
     vibe: "整体气质",
   } as const,
-  directionsLabel: "四张肖像方向",
+  directionsLabel: "对比四种肖像提示词",
   compareHint:
     "比较同一份档案生成的四段肖像提示词。修改档案后，相关提示词会同步更新；本页不直接绘制图片。",
   downloadButton: "下载角色设定表",
@@ -108,7 +108,7 @@ export const workedExample = {
     {
       trait: "体态：走路快，肩膀微微前倾",
       quote: "她走路很快，肩膀微微前倾，像是习惯了赶路的人",
-      derivation: "前半句引用原文；“习惯了赶路的人”是原文自己的比喻，档案里保留为推断并标注。",
+      derivation: "走路快、肩膀前倾是可见的动作。“习惯了赶路”是叙述者的推断，因此这份精简档案只保留动作，完整原句仍可在出处列表中查到。",
     },
   ] as TraitEvidence[],
   steps: [
@@ -122,7 +122,7 @@ export const workedExample = {
     },
     {
       step: "3. 区分证据与推断",
-      detail: "“肩膀前倾”是证据，“习惯了赶路”是推断。档案里两者都在，但推断会被明确标注，方便你回头核对。",
+      detail: "“像是”会让整句在提取结果和自动填入的档案中标为推断。核对后，可以把体态字段改成“走路快，肩膀微微前倾”，去掉未经证实的习惯描述。",
     },
     {
       step: "4. 编辑成档案",
@@ -159,14 +159,14 @@ export const portraitDirections: PortraitDirection[] = [
     bestFor:
       "你想要一张“这就是这个人”的照片感图像：清晰的面部、可信的光线、克制的背景。原文里的材质词（发白、毛边、掉漆）在这个方向下最容易被表达。",
     promptSketch:
-      "基于档案逐条拼提示词：年龄段与面部特征写在最前，衣着材质次之，随身物件作为手持道具，背景留给原文的场景（码头、风）。",
+      "结合年龄、面部、发型、衣着、随身物件和气质，采用自然光与简洁背景。想突出磨损感，就在衣着字段保留袖口毛边的描写。",
   },
   {
     name: "线稿 / 概念草图",
     bestFor:
       "你还在定角色，不想被某个具体长相锁死。草图方向只保留轮廓信息：发髻的位置、疤痕的走向、肩膀前倾的姿态线。",
     promptSketch:
-      "只取档案中不会变的结构性特征（疤的位置、发型、体态），弱化颜色和材质词，留出后续修改空间。",
+      "使用面部、发型和身形姿态三个字段。想看清轮廓，可以先把这几个字段精简成疤的位置、发髻形状和肩膀的倾斜角度。",
   },
   {
     name: "时代 / 场景插画",
@@ -201,34 +201,34 @@ export const promptVsProfile = {
 
 export const faq: FaqItem[] = [
   {
-    question: "这个 ai book character generator 和普通的提示词生成器有什么不同？",
+    question: "How does this AI book character generator use my passage?",
     answer:
-      "普通提示词生成器帮你“写一串指令”，这个 ai book character generator 帮你“建一个角色”：从你自己的描写出发，逐条提取特征并回指原文，产出一份可编辑、可下载的角色档案，提示词只是档案在某个肖像方向上的派生物。",
+      "It matches appearance keywords in your sentences and places each matching sentence beside its profile field. You can check the quotations, edit the profile and compare four portrait prompts. It does not invent a biography or draw an image.",
   },
   {
-    question: "它作为 ai novel character generator，能处理中文小说里的描写吗？",
+    question: "能处理中文和英文小说里的描写吗？",
     answer:
       "能。工具在浏览器中按中英文关键词逐句匹配，识别衣着、疤痕、动作和随身物件等常见线索。出处保留输入语言，不会翻译句子。隐喻、罕见词和人物指代需要你自己核对。",
   },
   {
-    question: "我需要会写提示词才能用这个 book character creator 吗？",
+    question: "需要会写绘图提示词吗？",
     answer:
       "不需要。粘贴普通的人物描写，核对提取结果后，工具会按档案字段自动组合四段可复制的肖像提示词。这里提供的是文字方向，不是四张生成图片。",
   },
   {
-    question: "novel character generator 提取出来的特征我可以改吗？",
+    question: "修改角色档案会改变原文出处吗？",
     answer:
-      "全部可以改。档案的每一个字段都是可直接编辑的文本框。改完之后，四个肖像方向和下载的角色设定表都会用你改后的版本——工具尊重你的判断，不把提取结果当成定论。",
+      "不会。你可以修改每个档案字段，使用该字段的肖像提示词会同步更新。下载的设定表会分别保留编辑后的档案和提取时的原文引用。手动添加的设定不会自动获得出处。",
   },
   {
     question: "一段描写太短，提取不出几条特征怎么办？",
     answer:
-      "六条以下也能成档案，只是肖像方向的发挥空间会小一些。此时建议回到原文补一段带具体名词的描写（见“什么样的描写最容易出好结果”），再重新提取一次；补写比让工具凭空补全可靠得多。",
+      "没有最低特征数量要求。可以先保留已有线索，让缺少依据的字段留空。也可以补充包含衣物、五官或动作的原句，再重新提取。工具会保留手动填写的非空字段，换人物时请先清除不再适用的内容。",
   },
   {
     question: "下载的角色设定表是什么格式，能给团队用吗？",
     answer:
-      "设定表是一份纯文本档案：角色字段、每条特征、以及对应的原文出处，按顺序排好。任何编辑器和写作协作工具都能直接打开，适合塞进你的作品集或发给插画师当参考。",
+      "可以下载 Markdown 或 JSON。两种格式都包含输入段落、编辑后的档案、逐条原文引用、推断标记和四段肖像提示词。Markdown 方便与编辑或插画师一起阅读，JSON 适合导入支持该格式的工作流程。",
   },
 ];
 

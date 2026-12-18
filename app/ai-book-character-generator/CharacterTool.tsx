@@ -137,11 +137,14 @@ export default function CharacterTool() {
     const found = extractTraits(passage);
     const grouped: Partial<Record<ProfileKey, string[]>> = {};
     for (const trait of found) {
+      const entry = trait.inferred
+        ? `【${toolCopy.inferenceLabel}，请核对】${trait.quote}`
+        : trait.quote;
       const bucket = grouped[trait.field];
       if (bucket) {
-        bucket.push(trait.quote);
+        bucket.push(entry);
       } else {
-        grouped[trait.field] = [trait.quote];
+        grouped[trait.field] = [entry];
       }
     }
     const nextProfile = { ...profile };
@@ -192,14 +195,14 @@ export default function CharacterTool() {
       value("age") && `${title}，${value("age")}`,
       value("build") && `体态：${value("build")}`,
       value("clothing") && `衣着：${value("clothing")}`,
-      value("accessories") && `随身物件放在持握位置：${value("accessories")}`,
-      "时代场景插画，人物为画面主体，环境与光线服从原文场景（如码头、风、街巷）",
+      value("accessories") && `随身物件：${value("accessories")}`,
+      "时代场景插画，人物为画面主体，优先表现档案中写明的动作和环境线索",
     ]);
     const closeup = join([
       value("face") && `面部：${value("face")}`,
       value("hair") && `发型细节：${value("hair")}`,
       value("vibe") && `神情：${value("vibe")}`,
-      "情绪特写，放大一个表情瞬间（如疤痕随笑意牵动），浅景深，其余元素退到焦外",
+      "情绪特写，突出档案中的面部细节和神情，浅景深，其余元素退到焦外",
     ]);
     const prompts = [realistic, sketch, scene, closeup];
     return portraitDirections.map((direction, index) => {

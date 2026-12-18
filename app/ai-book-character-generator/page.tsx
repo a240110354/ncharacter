@@ -184,8 +184,8 @@ export default function AiBookCharacterGeneratorPage() {
   return (
     <main className="page">
       <header className="page-header">
-        <p className="page-kicker">book character generator · novel character generator</p>
-        <h1>AI Book Character Generator · 小说角色生成工具</h1>
+        <p className="page-kicker">Character profiles for fiction writers</p>
+        <h1 lang="en">Book Character Generator: From Passage to Profile</h1>
         <p className="page-tagline">
           从一段你自己写下的人物描写出发：逐条提取外貌特征，每一条都回指原文；生成可编辑的角色档案，比较四张肖像方向，最后下载整份角色设定表。
         </p>
