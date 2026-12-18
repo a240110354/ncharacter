@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>角色档案工作台（演示）</title>
+  <meta name="description" content="输入角色描述，一键提取结构化角色档案。本站为演示环境，提取结果非真实生成。">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <!-- 首屏：压缩介绍 + 角色描述输入框 + 醒目主操作按钮，桌面 1440×900 与手机 390×844 首屏内完整可见，无需滚动 -->
+  <main class="hero" id="top">
+    <header class="hero-head">
+      <p class="demo-flag">演示环境 · 提取结果非真实生成</p>
+      <h1 class="brand">角色档案工作台</h1>
+      <p class="tagline">写下角色描述，一键提取结构化角色档案。</p>
+    </header>
+
+    <section class="quick-start" aria-label="开始提取">
+      <label class="field-label" for="character-description">角色描述</label>
+      <textarea
+        id="character-description"
+        class="character-input"
+        rows="6"
+        placeholder="例：一位 28 岁的南方小城侦探，沉默寡言，总在深夜翻旧案卷，想查清十年前妹妹失踪的真相。"
+        aria-describedby="input-status"></textarea>
+      <div class="hero-actions">
+        <button id="extract-button" type="button" class="primary-button">提取角色档案</button>
+        <button id="example-button" type="button" class="secondary-button">使用示例</button>
+      </div>
+      <p id="input-status" class="input-status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <!-- 页面下方：完整互动工作区流程（手动输入 / 使用示例 / 演示提取 / 查看档案） -->
+  <section class="workspace" id="workspace" aria-labelledby="workspace-title">
+    <h2 id="workspace-title">互动工作区</h2>
+    <ol class="workspace-steps">
+      <li><strong>手动输入</strong>：在上方输入框直接填写角色描述，或点击「使用示例」填充演示文案。</li>
+      <li><strong>提取</strong>：点击「提取角色档案」执行演示提取。</li>
+      <li><strong>查看档案</strong>：在下方档案结果区查看演示提取结果。</li>
+    </ol>
+
+    <section id="profile-result" class="profile-result" hidden aria-labelledby="profile-title">
+      <h3 id="profile-title">角色档案（演示结果）</h3>
+      <p class="demo-limits">演示限制：本环境仅做流程演示，以下档案由本地演示逻辑填充，<strong>非真实生成</strong>，除描述摘要外均为占位示例。</p>
+      <dl id="profile-list" class="profile-list"></dl>
+    </section>
+  </section>
+
+  <footer class="site-footer">
+    <p>本站为演示环境，所有提取结果均为演示占位，非真实生成。</p>
+  </footer>
+</body>
+</html>

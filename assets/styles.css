@@ -1,0 +1,301 @@
+/* 首页首屏样式：压缩介绍 + 输入框 + 主操作按钮在首屏内完整可见（桌面 1440×900 / 手机 390×844） */
+
+:root {
+  --color-bg: #f6f7fb;
+  --color-surface: #ffffff;
+  --color-text: #1f2430;
+  --color-muted: #6b7280;
+  --color-accent: #4f46e5;
+  --color-accent-dark: #4338ca;
+  --color-border: #e2e5ee;
+  --radius: 12px;
+  --shadow: 0 12px 32px rgba(31, 36, 48, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+/* ---------- 首屏 ---------- */
+
+.hero {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 24px 32px;
+}
+
+.hero-head {
+  text-align: center;
+}
+
+.demo-flag {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+  background: #eef0f8;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.tagline {
+  margin: 8px auto 0;
+  max-width: 34em;
+  font-size: 16px;
+  color: var(--color-muted);
+}
+
+.quick-start {
+  margin-top: 24px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.character-input {
+  width: 100%;
+  min-height: 168px;
+  padding: 12px 14px;
+  font: inherit;
+  color: var(--color-text);
+  background: #fbfbfe;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.character-input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.primary-button {
+  flex: 1 1 220px;
+  padding: 14px 24px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--color-accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.primary-button:hover {
+  background: var(--color-accent-dark);
+}
+
+.primary-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.secondary-button {
+  flex: 0 1 auto;
+  padding: 14px 20px;
+  font-size: 15px;
+  color: var(--color-accent);
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  background: rgba(79, 70, 229, 0.08);
+}
+
+.input-status {
+  min-height: 1.4em;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.input-status.is-error {
+  color: #b42318;
+}
+
+/* ---------- 页面下方：互动工作区 ---------- */
+
+.workspace {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 24px 48px;
+}
+
+.workspace h2 {
+  margin: 24px 0 8px;
+  font-size: 22px;
+}
+
+.workspace-steps {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.workspace-steps li {
+  margin: 4px 0;
+}
+
+.workspace-steps strong {
+  color: var(--color-text);
+}
+
+.profile-result {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.profile-result h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.demo-limits {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #8a5a00;
+  background: #fff7e6;
+  border: 1px solid #f2d9a4;
+  border-radius: 8px;
+}
+
+.profile-list {
+  margin: 0;
+}
+
+.profile-list > div {
+  display: grid;
+  grid-template-columns: 7em 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.profile-list > div:first-child {
+  border-top: none;
+}
+
+.profile-list dt {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-list dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+  font-size: 12px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* ---------- 手机（覆盖 390×844 等小屏） ---------- */
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 24px 16px;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+
+  .tagline {
+    font-size: 14px;
+  }
+
+  .quick-start {
+    margin-top: 18px;
+    padding: 16px;
+  }
+
+  .character-input {
+    min-height: 148px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .primary-button,
+  .secondary-button {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  .primary-button {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+
+  .secondary-button {
+    padding: 12px 16px;
+  }
+
+  .workspace {
+    padding: 8px 16px 40px;
+  }
+
+  .profile-list > div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
