@@ -34,6 +34,7 @@ function WorkedExample() {
       </figure>
       <h3>核对原句后，整理成这份角色档案</h3>
       <p>下面展示的是人工精简后的字段和对应原文片段。工具初次填入的是完整匹配句，同一句可能出现在多个字段中。</p>
+      <p lang="en">The passage does not give the woman a name or describe her overall disposition. Leave those two fields blank. For the other six fields, keep the details you could point to in the text: early thirties, fine lines and a scar at the left eyebrow, a loose bun, a faded navy shirt and scarf, a chipped tin lunchbox, and a quick walk with shoulders angled forward.</p>
       <ul className="trait-list">
         {workedExample.traits.map((trait) => (
           <li key={trait.trait}>
@@ -172,7 +173,7 @@ function SectionBody({ id }: { id: string }) {
     case "cta":
       return (
         <p className="cta-link">
-          <a href="#tool">回到首屏，把你的段落交给工具 ↑</a>
+          <a href="#tool">回到角色生成工具 · Paste your passage ↑</a>
         </p>
       );
     default:
@@ -185,16 +186,16 @@ export default function AiBookCharacterGeneratorPage() {
     <main className="page">
       <header className="page-header">
         <p className="page-kicker">Character profiles for fiction writers</p>
-        <h1 lang="en">Book Character Generator: From Passage to Profile</h1>
-        <p className="page-tagline">
-          从一段你自己写下的人物描写出发：逐条提取外貌特征，每一条都回指原文；生成可编辑的角色档案，比较四张肖像方向，最后下载整份角色设定表。
+        <h1 lang="en">{pageMeta.title}</h1>
+        <p className="page-tagline" lang="en">
+          Paste a passage, check each appearance trait against its source, and edit your character profile. Compare four portrait prompts and download your character sheet.
         </p>
       </header>
       {sections.map((section) => (
         <section key={section.id} id={section.id} className="section">
           <h2>{section.heading}</h2>
           {section.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+            <p key={paragraph} lang={/^[A-Za-z]/.test(paragraph) ? "en" : undefined}>{paragraph}</p>
           ))}
           <SectionBody id={section.id} />
         </section>
