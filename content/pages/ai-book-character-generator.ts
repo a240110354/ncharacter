@@ -41,22 +41,23 @@ export interface Section {
 export const pageMeta = {
   title: "Book Character Generator: From Passage to Profile",
   description:
-    "Use this AI book character generator to extract appearance clues with source quotes, edit a character profile, compare four portrait prompts and download a character sheet.",
+    "Turn a book passage into an editable character profile. Check appearance traits against source quotes, compare four portrait prompts and download your sheet.",
 } as const;
 
 export const toolCopy = {
   heading: "从人物描写生成可编辑的角色档案",
   intro:
-    "粘贴一段中文或英文人物描写，或先填入示例，查看工具如何从原句中提取外貌线索。",
-  passageLabel: "粘贴一段人物描写",
+    "粘贴一段中文或英文人物描写，或填入示例。核对引文、编辑档案，再比较四种肖像提示词。",
+  passageLabel: "粘贴一段人物描写 · Character passage",
   passagePlaceholder:
     "例如：她站在码头的风里，三十岁上下，左眉有一道浅浅的旧疤，洗得发白的蓝布衫袖口磨出了毛边……",
-  extractButton: "提取外貌特征",
+  extractButton: "提取外貌特征 · Extract traits",
   extractHint:
-    "提取只做一件事：从你的原文里找出外貌线索。每一条下面都会显示它来自哪句话。",
-  evidenceLabel: "出处",
+    "按句匹配外貌关键词，保留原文引文。含推测用语的句子会标记为推断。",
+  evidenceLabel: "直接引文",
   inferenceLabel: "推断",
-  profileLabel: "角色档案（可直接编辑）",
+  profileLabel: "角色档案（可直接编辑）· Editable profile",
+  profileHint: "将原句精简为设定，缺少依据的字段可以留空。手动修改不会改变引文；更换段落时会保留手动编辑的非空字段，请核对是否仍适用。",
   profileFields: {
     name: "姓名 / 称呼",
     age: "年龄段",
@@ -70,13 +71,14 @@ export const toolCopy = {
   directionsLabel: "对比四种肖像提示词",
   compareHint:
     "比较同一份档案生成的四段肖像提示词。修改档案后，相关提示词会同步更新；本页不直接绘制图片。",
-  downloadButton: "下载角色设定表",
+  downloadButton: "下载角色设定表 · Markdown",
+  emptyPassage: "请先粘贴一段人物描写，或点击“填入示例原文”，再提取外貌特征。 Paste a passage or load the example first.",
   emptyState:
     "还没有提取结果。粘贴一段描写后点“提取外貌特征”，这里会逐条列出特征和原文出处。",
 } as const;
 
 export const workedExample = {
-  passageLabel: "示例原文",
+  passageLabel: "示例原文 · Worked example",
   passage:
     "码头上风大，她把围巾又紧了紧。三十出头的年纪，眼角已经有了细纹，左眉尾一道浅浅的旧疤，笑起来的时候那道疤会跟着动。头发在脑后挽成一个松垮的髻，几缕碎发被风吹得贴在脸上。一件洗得发白的藏青布衫，袖口磨出了毛边，手里攥着一个掉漆的铁皮饭盒。她走路很快，肩膀微微前倾，像是习惯了赶路的人。",
   traits: [
@@ -213,7 +215,7 @@ export const faq: FaqItem[] = [
   {
     question: "需要会写绘图提示词吗？",
     answer:
-      "不需要。粘贴普通的人物描写，核对提取结果后，工具会按档案字段自动组合四段可复制的肖像提示词。这里提供的是文字方向，不是四张生成图片。 What sets this page apart from a one-box AI novel character generator is that every prompt is assembled from an editable profile you can revise before downloading.",
+      "不需要。粘贴普通的人物描写，核对提取结果后，工具会按档案字段自动组合四段可复制的肖像提示词。这里提供的是文字方向，不是四张生成图片。 You can copy any of the four text prompts after editing the profile. The prompt instructions are in Chinese, and quoted details stay in the language you supplied.",
   },
   {
     question: "修改角色档案会改变原文出处吗？",
@@ -223,12 +225,12 @@ export const faq: FaqItem[] = [
   {
     question: "一段描写太短，提取不出几条特征怎么办？",
     answer:
-      "没有最低特征数量要求。可以先保留已有线索，让缺少依据的字段留空。也可以补充包含衣物、五官或动作的原句，再重新提取。工具会保留手动填写的非空字段，换人物时请先清除不再适用的内容。 Even two or three concrete sentences are enough for this book character creator to return a quotable, editable profile.",
+      "没有最低特征数量要求。可以先保留已有线索，让缺少依据的字段留空。也可以补充包含衣物、五官或动作的原句，再重新提取。工具会保留手动填写的非空字段，换人物时请先清除不再适用的内容。 If nothing matches, try a sentence with a concrete word such as hair, scar, coat or shoulders. A short passage can still be useful even if most fields remain blank.",
   },
   {
     question: "下载的角色设定表是什么格式，能给团队用吗？",
     answer:
-      "可以下载 Markdown 或 JSON。两种格式都包含输入段落、编辑后的档案、逐条原文引用、推断标记和四段肖像提示词。Markdown 方便与编辑或插画师一起阅读，JSON 适合导入支持该格式的工作流程。",
+      "可以下载 Markdown 或 JSON。两种格式都包含输入段落、编辑后的档案、逐条原文引用、推断标记和四段肖像提示词。Markdown 方便与编辑或插画师一起阅读，JSON 适合导入支持该格式的工作流程。 Choose Markdown for a readable reference or JSON for structured data. Both capture your current edits, source passage, extracted quotes and four portrait prompts at the time you download.",
   },
 ];
 
@@ -252,7 +254,7 @@ export const sections: Section[] = [
     heading: "从一段真实描写到角色档案的完整示例",
     paragraphs: [
       "下面用一段小说白描演示从原文到档案的完整过程。点击首屏的“填入示例原文”，就能用同一段文字操作。",
-      "In this example, a woman stands on a windy pier. Her scarf, worn cuffs and chipped lunchbox give the reader a concrete image before the narrator says anything about her personality. This AI book character generator groups the matching sentences by field. The edited profile below shows how to turn those sentences into concise notes without losing the original evidence.",
+      "In this example, a woman tightens her scarf on a windy pier. Her worn cuffs and chipped lunchbox give the reader a concrete image before the narrator hints at her habits. This AI book character generator groups matching sentences by field. Load the example above and select Extract traits to see the original Chinese lines beside each match.",
       "Look closely at the scar beside her left eyebrow. Its location is useful for keeping her appearance consistent across chapters. The way it moves when she smiles is useful for a close portrait. Both details come from the same sentence, but they serve different purposes. Keep both in the face field rather than reducing the description to a generic scar.",
     ],
   },
@@ -263,6 +265,7 @@ export const sections: Section[] = [
       "工具按句匹配常见外貌关键词。聚焦一个人物，写清具体部位、颜色、材质和动作，比堆叠抽象形容词更容易得到可用的档案。",
       "For an English passage, try: She wore a faded blue coat. A narrow scar crossed her left eyebrow. Her dark hair was tied in a loose bun. She walked with her shoulders tilted forward. Each sentence gives the extractor a recognizable feature, and separating the details makes the resulting fields easier to edit.",
       "A useful passage does not need to be long. Start with one person and a few visible details. If two characters share a scene, select the sentences about one of them first. This book character creator matches words in the passage rather than resolving who every pronoun refers to. Review sentences that mention another person before keeping them in the profile.",
+      "For a quick revision exercise, compare ‘She looked unforgettable’ with ‘A pale scar split her left eyebrow.’ The first sentence describes a reaction. The second gives you a feature, a color and a location. If your draft contains only the first sentence, leave the face field empty until you find a more specific line. Adding an invented detail to the profile is a creative choice, not evidence from the book.",
     ],
   },
   {
@@ -271,7 +274,8 @@ export const sections: Section[] = [
     paragraphs: [
       "提取结果逐条保留匹配的原句。出现“像是”“似乎”“也许”等推测词时，整条结果会标为推断，提醒你复核，而不是自动判定句中哪些细节属实。",
       "Treat the inference badge as a reading aid, not a verdict. In the sentence ‘Her shoulders were bent as if she carried a heavy burden’, the posture is visible but the burden may be figurative. The phrase ‘as if’ flags the whole sentence. Keep the posture in the profile and decide whether the interpretation belongs in your story notes.",
-      "Editing a field changes the portrait prompts without rewriting the source quote. If you add a detail from a later chapter, remember that the original passage does not establish it. The downloaded sheet keeps the edited profile and the extracted quotations separate so that a collaborator can compare them.",
+      "A direct quote means the words occur in your passage without a recognized uncertainty marker. It does not mean the narrator is reliable. For example, ‘She hid the scar with makeup’ mentions a scar but also tells you it may be invisible in this scene. Read the whole sentence before deciding what a portrait should show.",
+      "Editing a field changes the relevant portrait prompts without rewriting the source quote. If you add a detail from a later chapter, remember that the original passage does not establish it. The downloaded sheet keeps the edited profile and the extracted quotations separate so that a collaborator can compare them.",
     ],
   },
   {
@@ -281,6 +285,7 @@ export const sections: Section[] = [
       "同一份档案会得到四段不同侧重的肖像提示词。先确定你最想保留的细节，再对照下面的方向选择。",
       "Choose the realistic portrait when fabric, skin texture or a familiar expression matters most. Choose the concept sketch when you are still deciding on a silhouette. The scene illustration is a better starting point for a character whose posture, clothing and belongings tell the story. The emotional close-up gives more room to a small change in expression.",
       "Compare the text before copying a prompt. If a distinguishing detail disappears from one direction, check which profile field contains it. A coat belongs in clothing, while a distinctive smile belongs in facial features. The four prompts deliberately draw on different fields and do not render images on this page.",
+      "Try changing the clothing field from ‘navy shirt’ to ‘faded navy shirt with frayed cuffs.’ The realistic portrait and scene illustration will pick up the new wording. The sketch and close-up will stay focused on other features. This gives you a way to check the emphasis of each prompt before sharing it with an illustrator or using it in an image tool.",
     ],
   },
   {
@@ -289,7 +294,7 @@ export const sections: Section[] = [
     paragraphs: [
       "角色档案记录人物有哪些特征、依据在哪里；绘图提示词则从中选择适合某个画面的信息。",
       "A generic image prompt might describe a woman in a blue coat under soft light. That is enough to suggest a composition, but it does not tell an illustrator whether the coat is mentioned in the manuscript or invented for the picture. A character profile keeps that distinction available through the source quotations.",
-      "When using an AI novel character generator for a longer project, save the profile as a reference between chapters. You can change the framing of a portrait without changing the character. If the manuscript later introduces a new scar, update the relevant field and keep the new passage with your notes. This makes the novel character generator useful during revision as well as early visual development.",
+      "When using an AI novel character generator for a longer project, save the profile as a reference between chapters. You can change the framing of a portrait without changing the character. If the manuscript later introduces a new scar, update the relevant field and keep the new passage with your notes. Save a separate sheet for each stage of the story so a later change does not slip into an earlier scene.",
     ],
   },
   {

@@ -36,7 +36,7 @@ const FIELD_RULES: Array<{ field: ProfileKey; pattern: RegExp }> = [
   },
   {
     field: "face",
-    pattern: /眉|眼|眸|瞳|脸颊|脸色|额头|鼻梁|鼻|唇|嘴角|疤|痣|雀斑|皱纹|细纹|酒窝|胎记/,
+    pattern: /眉|眼(?!镜)|眸|瞳|脸颊|脸色|额头|鼻梁|鼻|唇|嘴角|疤|痣|雀斑|皱纹|细纹|酒窝|胎记/,
   },
   {
     field: "hair",
@@ -70,7 +70,7 @@ const ENGLISH_FIELD_RULES: Partial<Record<ProfileKey, RegExp>> = {
   vibe: /\b(?:expression|gaze|weary|tired|calm|composed|stern|restless)\b/i,
 };
 
-const INFERENCE_MARKERS = /像是|好像|仿佛|似乎|显得|似的|大概|也许|或许|约莫|可能|\b(?:perhaps|maybe|probably|seems?|seemed|appears?|appeared|as if|as though|might)\b/i;
+const INFERENCE_MARKERS = /像是|好像|仿佛|似乎|显得|似的|大概|也许|或许|约莫|可能|看起来|看上去|据说|\b(?:perhaps|maybe|probably|possibly|apparently|seems?|seemed|appears?|appeared|as if|as though|might|could be|looks? like|looked like)\b/i;
 
 const NO_MATCH_MESSAGE =
   "没有在原文里找到可提取的外貌线索。试着加入带具体名词和动作的句子（衣物、疤痕、手持物、走路姿态），或者点上面的“填入示例原文”，看看什么样的描写能出结果。";
@@ -107,10 +107,12 @@ export default function CharacterTool() {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
 
   const updateProfile = (field: ProfileKey, value: string) => {
+    setCopiedIndex(null);
     setProfile((prev) => ({ ...prev, [field]: value }));
   };
 
   const updatePassage = (value: string) => {
+    setCopiedIndex(null);
     setPassage(value);
     if (hasExtracted) {
       setTraits([]);
@@ -134,6 +136,12 @@ export default function CharacterTool() {
   };
 
   const handleExtract = () => {
+    setCopiedIndex(null);
+    if (!passage.trim()) {
+      setTraits([]);
+      setHasExtracted(true);
+      return;
+    }
     const found = extractTraits(passage);
     const grouped: Partial<Record<ProfileKey, string[]>> = {};
     for (const trait of found) {
@@ -177,7 +185,7 @@ export default function CharacterTool() {
       parts.filter((part): part is string => Boolean(part)).join("；");
 
     const realistic = join([
-      value("age") && `${title}，${value("age")}`,
+      (name || value("age")) && [title, value("age")].filter(Boolean).join("，"),
       value("face") && `面部：${value("face")}`,
       value("hair") && `发型发色：${value("hair")}`,
       value("clothing") && `衣着（保留材质细节）：${value("clothing")}`,
@@ -192,7 +200,7 @@ export default function CharacterTool() {
       "黑白线稿、概念草图风格，只保留结构与轮廓特征，弱化颜色和材质",
     ]);
     const scene = join([
-      value("age") && `${title}，${value("age")}`,
+      (name || value("age")) && [title, value("age")].filter(Boolean).join("，"),
       value("build") && `体态：${value("build")}`,
       value("clothing") && `衣着：${value("clothing")}`,
       value("accessories") && `随身物件：${value("accessories")}`,
@@ -242,7 +250,7 @@ export default function CharacterTool() {
     lines.push(
       "---",
       "",
-      "本设定表由 /ai-book-character-generator 的页面工具生成：所有特征均来自粘贴的原文，档案字段以你编辑后的版本为准。",
+      "本设定表由 /ai-book-character-generator 生成。原文引文与编辑后的档案分别保存；手动补充的设定不代表原文事实。推断标记仅提示原句含有推测用语。",
     );
     return lines.join("\n");
   };
@@ -317,7 +325,8 @@ export default function CharacterTool() {
         <textarea
           id="tool-passage"
           className="tool-passage"
-          rows={7}
+          rows={5}
+          aria-describedby="tool-extract-hint tool-extract-status"
           value={passage}
           placeholder={toolCopy.passagePlaceholder}
           onChange={(event) => updatePassage(event.target.value)}
@@ -326,24 +335,33 @@ export default function CharacterTool() {
           <button type="button" className="tool-primary-button" onClick={handleExtract}>
             {toolCopy.extractButton}
           </button>
-          <p className="tool-hint">{toolCopy.extractHint}</p>
+          <p className="tool-hint" id="tool-extract-hint">{toolCopy.extractHint}</p>
         </div>
       </div>
 
       <div className="tool-step">
-        <h3 className="tool-subheading">提取结果</h3>
-        {traits.length === 0 ? (
-          <p className="tool-empty">{hasExtracted ? NO_MATCH_MESSAGE : toolCopy.emptyState}</p>
-        ) : (
+        <h3 className="tool-subheading">提取结果 · Source quotes</h3>
+        <p id="tool-extract-status" role="status" className={traits.length ? "tool-hint" : "tool-empty"}>
+          {!hasExtracted
+            ? toolCopy.emptyState
+            : !passage.trim()
+              ? toolCopy.emptyPassage
+              : traits.length === 0
+                ? NO_MATCH_MESSAGE
+                : `找到 ${traits.length} 条线索，其中 ${traits.filter((trait) => trait.inferred).length} 条含推测用语。请对照原文核实，未标记推断的引文也需自行判断。`}
+        </p>
+        {traits.length > 0 && (
           <ol className="tool-traits">
             {traits.map((trait, index) => (
               <li key={`${trait.field}-${index}`} className="tool-trait">
                 <strong>
                   {index + 1}. {trait.fieldLabel}
                 </strong>
-                {trait.inferred ? <span className="tool-badge">{toolCopy.inferenceLabel}</span> : null}
+                <span className={trait.inferred ? "tool-badge" : "tool-trait-label"}>
+                  {trait.inferred ? `${toolCopy.inferenceLabel} · Inference — 请核对` : `${toolCopy.evidenceLabel} · Direct quote`}
+                </span>
                 <span className="tool-trait-quote">
-                  <span className="tool-trait-label">{toolCopy.evidenceLabel}：</span>
+                  <span className="tool-trait-label">原文：</span>
                   「{trait.quote}」
                 </span>
               </li>
@@ -354,6 +372,7 @@ export default function CharacterTool() {
 
       <div className="tool-step">
         <h3 className="tool-subheading">{toolCopy.profileLabel}</h3>
+        <p className="tool-hint">{toolCopy.profileHint}</p>
         <div className="tool-profile">
           {(Object.keys(toolCopy.profileFields) as ProfileKey[]).map((field) => {
             const inputId = `tool-profile-${field}`;
