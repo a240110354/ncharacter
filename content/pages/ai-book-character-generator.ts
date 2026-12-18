@@ -39,15 +39,15 @@ export interface Section {
 }
 
 export const pageMeta = {
-  title: "Book Character Generator: From Passage to Profile",
+  title: "AI Book Character Generator: From Passage to Profile",
   description:
-    "Turn a book passage into an editable character profile. Check appearance traits against source quotes, compare four portrait prompts and download your sheet.",
+    "AI book character generator: paste a passage, check each trait against its source quote, compare four portrait prompts, download your character sheet.",
 } as const;
 
 export const toolCopy = {
-  heading: "从人物描写生成可编辑的角色档案",
+  heading: "角色生成工具",
   intro:
-    "粘贴一段中文或英文人物描写，或填入示例。核对引文、编辑档案，再比较四种肖像提示词。",
+    "粘贴一段中文或英文人物描写，或填入示例。核对引文、编辑档案，再比较四种肖像提示词。This book character creator runs entirely in your browser: paste a passage, check the quotes against the source, edit the profile, then compare the four portrait prompts.",
   passageLabel: "粘贴一段人物描写 · Character passage",
   passagePlaceholder:
     "例如：她站在码头的风里，三十岁上下，左眉有一道浅浅的旧疤，洗得发白的蓝布衫袖口磨出了毛边……",
@@ -205,7 +205,7 @@ export const faq: FaqItem[] = [
   {
     question: "How does this AI book character generator use my passage?",
     answer:
-      "It matches appearance keywords in your sentences and places each matching sentence beside its profile field. You can check the quotations, edit the profile and compare four portrait prompts. It does not invent a biography or draw an image.",
+      "It matches appearance keywords in your sentences and places each matching sentence beside its profile field. You can check the quotations, edit the profile and compare four portrait prompts. It does not invent a biography or draw an image. That evidence-first flow is what sets it apart from a generic AI novel character generator that fills in invented details for you.",
   },
   {
     question: "能处理中文和英文小说里的描写吗？",
@@ -239,7 +239,7 @@ export const closingCta: Section = {
   heading: "把你的段落交给工具",
   paragraphs: [
     "选一段最能让读者看见这个人物的文字，直接粘贴到首屏。核对出处、精简档案、比较四段肖像提示词，再下载 Markdown 或 JSON 设定表。",
-    "Bring one passage from your draft to the book character generator. Check the quoted lines before you edit the profile, then save a character sheet alongside your manuscript. Download it before leaving the page, because the working profile only lives in this browser tab.",
+    "Bring one passage from your draft to this book character creator. Check the quoted lines before you edit the profile, then save a character sheet alongside your manuscript. Download it before leaving the page, because the working profile only lives in this browser tab.",
   ],
 };
 
