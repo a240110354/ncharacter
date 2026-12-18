@@ -32,6 +32,8 @@ function WorkedExample() {
         <figcaption>{workedExample.passageLabel}</figcaption>
         <blockquote>{workedExample.passage}</blockquote>
       </figure>
+      <h3>核对原句后，整理成这份角色档案</h3>
+      <p>下面展示的是人工精简后的字段和对应原文片段。工具初次填入的是完整匹配句，同一句可能出现在多个字段中。</p>
       <ul className="trait-list">
         {workedExample.traits.map((trait) => (
           <li key={trait.trait}>
@@ -64,7 +66,7 @@ function EvidenceVsInference() {
       <div className="evidence-card">
         <h3>推断的样子</h3>
         <blockquote>「她走路很快，肩膀微微前倾，像是习惯了赶路的人」</blockquote>
-        <p>前半句是证据；“习惯了赶路”是推断。档案保留推断，但明确标注，方便你回头核对或改写。</p>
+        <p>前半句是可见的动作；“习惯了赶路”是推断。因为原句含有“像是”，提取结果会给整句加上推断标记。可以在档案中只保留动作，原句仍留在出处列表里。</p>
       </div>
     </div>
   );

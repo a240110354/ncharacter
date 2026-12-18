@@ -39,15 +39,15 @@ export interface Section {
 }
 
 export const pageMeta = {
-  title: "AI 小说角色生成器 · AI Book Character Generator",
+  title: "Book Character Generator · 从小说描写到角色档案",
   description:
-    "粘贴一段人物描写，逐条提取外貌特征并回指原文，生成可编辑的角色档案，比较四张肖像方向并下载角色设定表。这个 ai book character generator 也可以当作 ai novel character generator、book character creator 或 novel character generator 使用：免费、无需注册，整份角色档案都在你的浏览器里生成。",
+    "Use this AI book character generator to extract appearance clues with source quotes, edit a character profile, compare four portrait prompts and download a character sheet.",
 } as const;
 
 export const toolCopy = {
-  heading: "角色生成工具（首屏即是）",
+  heading: "从人物描写生成可编辑的角色档案",
   intro:
-    "这就是页面的全部入口：把一段人物描写粘进下面的输入框，工具会逐条找出可用的外貌特征，每一条都附上原文出处；你可以在档案里直接修改任何一条，再比较四张肖像方向，最后把整份角色设定表下载下来。",
+    "粘贴一段中文或英文人物描写，或先填入示例，查看工具如何从原句中提取外貌线索。",
   passageLabel: "粘贴一段人物描写",
   passagePlaceholder:
     "例如：她站在码头的风里，三十岁上下，左眉有一道浅浅的旧疤，洗得发白的蓝布衫袖口磨出了毛边……",
@@ -69,7 +69,7 @@ export const toolCopy = {
   } as const,
   directionsLabel: "四张肖像方向",
   compareHint:
-    "同一个角色档案可以往四个方向出肖像。先都看一遍，再决定哪一张最接近你脑中的那个人。",
+    "比较同一份档案生成的四段肖像提示词。修改档案后，相关提示词会同步更新；本页不直接绘制图片。",
   downloadButton: "下载角色设定表",
   emptyState:
     "还没有提取结果。粘贴一段描写后点“提取外貌特征”，这里会逐条列出特征和原文出处。",
@@ -86,8 +86,8 @@ export const workedExample = {
       derivation: "直接引用原文，无需推断。",
     },
     {
-      trait: "左眉尾浅疤（表情时更明显）",
-      quote: "左眉尾一道浅浅的旧疤，笑起来的时候那道疤会跟着动",
+      trait: "面部：眼角细纹，左眉尾浅疤随笑容牵动",
+      quote: "眼角已经有了细纹，左眉尾一道浅浅的旧疤，笑起来的时候那道疤会跟着动",
       derivation: "直接引用原文，并保留了“笑起来会动”这个动态细节。",
     },
     {
@@ -98,12 +98,12 @@ export const workedExample = {
     {
       trait: "衣着：洗得发白的藏青布衫，袖口毛边",
       quote: "一件洗得发白的藏青布衫，袖口磨出了毛边",
-      derivation: "直接引用原文；“发白”和“毛边”共同指向长期穿着。",
+      derivation: "颜色和磨损程度都有原文依据。还可以把第一句中的围巾补进衣着字段；衣服穿了多久并未写明。",
     },
     {
       trait: "随身物件：掉漆的铁皮饭盒",
       quote: "手里攥着一个掉漆的铁皮饭盒",
-      derivation: "直接引用原文；“攥”说明她一直握着它，不是随手拎着。",
+      derivation: "“攥”描述了此刻的持握动作，原文没有说明她握了多久。",
     },
     {
       trait: "体态：走路快，肩膀微微前倾",
@@ -118,7 +118,7 @@ export const workedExample = {
     },
     {
       step: "2. 逐条提取",
-      detail: "工具每次只处理一条特征线索：先给出特征标签，再附上它来自原文的哪一句。",
+      detail: "工具按句匹配字段。示例中，年龄和面部共用一句，衣着和随身物件也共用一句；每条匹配都保留完整原句。",
     },
     {
       step: "3. 区分证据与推断",
@@ -126,11 +126,11 @@ export const workedExample = {
     },
     {
       step: "4. 编辑成档案",
-      detail: "六条特征落进档案的字段里：年龄段、面部、发型、衣着、随身物件、体态。任何一条都能直接改。",
+      detail: "把自动填入的原句精简为上面的六个字段，衣着还可保留围巾。姓名和整体气质没有明确依据，可以留空。",
     },
     {
       step: "5. 比较四个方向",
-      detail: "同一份档案在四张肖像方向里各出一张草图式的描述，挑最接近的那张。",
+      detail: "对照四段提示词：想强调袖口毛边，先看写实肖像；想表现眉尾旧疤随笑容牵动，先看情绪特写。",
     },
     {
       step: "6. 下载设定表",
@@ -144,7 +144,7 @@ export const inputGuidance = {
     "有具体名词的句子：布衫、饭盒、旧疤——工具可以直接把它们收进档案。",
     "带动作的描写：“攥着饭盒”“走路很快”比“她很坚强”能出更多的图像信息。",
     "一处对比或反差：洗得发白的布衫配一个旧疤，比两个孤立的形容词更像一个人。",
-    "长度适中：一百到三百字的连续描写，通常足够提取六到十条特征。",
+    "一次聚焦一个人物，用句号分开不同细节。工具按句匹配关键词，不会自动判断代词属于哪个角色。",
   ],
   weak: [
     "纯情绪词：“悲伤”“倔强”没有对应的外貌线索，工具不会替你编造。",
@@ -173,21 +173,21 @@ export const portraitDirections: PortraitDirection[] = [
     bestFor:
       "原文自带场景时（码头、风、饭盒），这个方向把角色放进她本来的环境里，用场景烘托身份感。",
     promptSketch:
-      "档案 + 原文场景词一起进提示词：人物占画面主体，码头与风作为环境层，饭盒放在持握位置，光照随场景而不是随人脸。",
+      "优先使用年龄、体态、衣着和随身物件。若场景很重要，在相关字段中保留码头和风的描写，避免精简时删掉环境线索。",
   },
   {
     name: "情绪特写",
     bestFor:
       "你想强调某个瞬间的表情动态——比如“笑起来那道疤会跟着动”。特写方向放大面部线索，其余信息退到景深之外。",
     promptSketch:
-      "只保留面部字段的档案条目（眉尾疤痕、眼角细纹、碎发），加一个表情动词作为整张图的锚点。",
+      "结合面部、发型和整体气质字段，在面部字段保留“笑起来那道疤会跟着动”，让表情变化成为特写的重点。",
   },
 ];
 
 export const promptVsProfile = {
   profilePoints: [
-    "角色档案是给人读、也给你反复修改的：每一条都短、都可编辑、都带出处。",
-    "档案能存“证据 vs 推断”的区分，提示词做不到——提示词里所有内容看起来都同等可信。",
+    "角色档案供你反复修改。自动提取的线索可在出处列表中核对；手写补充的设定不会自动获得原文依据。",
+    "设定表保留提取时的推断标记，方便审稿时区分原文描述与需要复核的语句。",
     "换一个肖像方向时，档案不用重写，只需要按方向重新拼装提示词。",
   ],
   promptPoints: [
@@ -208,12 +208,12 @@ export const faq: FaqItem[] = [
   {
     question: "它作为 ai novel character generator，能处理中文小说里的描写吗？",
     answer:
-      "能。工具是逐句对照原文工作的，中文小说里最常见的白描（衣着、疤痕、动作、随身物件）正是它提取的重点。原文是什么语言，出处就保留什么语言，不会翻译或改写你的句子。",
+      "能。工具在浏览器中按中英文关键词逐句匹配，识别衣着、疤痕、动作和随身物件等常见线索。出处保留输入语言，不会翻译句子。隐喻、罕见词和人物指代需要你自己核对。",
   },
   {
     question: "我需要会写提示词才能用这个 book character creator 吗？",
     answer:
-      "不需要。这个 book character creator 的输入就是一段普通的人物描写——你平时写小说怎么描述角色，就怎么粘进来。四张肖像方向各配了一段提示词示意，照着拼就行，不用你从零学提示词写法。",
+      "不需要。粘贴普通的人物描写，核对提取结果后，工具会按档案字段自动组合四段可复制的肖像提示词。这里提供的是文字方向，不是四张生成图片。",
   },
   {
     question: "novel character generator 提取出来的特征我可以改吗？",
@@ -236,8 +236,8 @@ export const closingCta: Section = {
   id: "cta",
   heading: "把你的段落交给工具",
   paragraphs: [
-    "写到这里，页面上该说的都说完了：工具就在首屏，下面这段话只是提醒你怎么用它。回到页面顶部，把你正在写的那个人物描写粘进输入框——不用整理、不用改写成“提示词腔”，原样就好。",
-    "点“提取外貌特征”，看每一条线索如何回到你的原文；改掉你不认同的那几条；在四张肖像方向里挑一张最接近的；然后把角色设定表下载下来，放进你的稿子旁边。整个过程不收费、不设门槛，工具就在这个页面上，粘进来就能用。",
+    "选一段最能让读者看见这个人物的文字，直接粘贴到首屏。核对出处、精简档案、比较四段肖像提示词，再下载 Markdown 或 JSON 设定表。",
+    "Bring one passage from your draft to the book character generator. Check the quoted lines before you edit the profile, then save a character sheet alongside your manuscript. Download it before leaving the page, because the working profile only lives in this browser tab.",
   ],
 };
 
@@ -251,36 +251,45 @@ export const sections: Section[] = [
     id: "worked-example",
     heading: "从一段真实描写到角色档案的完整示例",
     paragraphs: [
-      "下面用一个完整例子演示工具的每一步。先看原文——这是一段典型的小说白描，里面藏着至少六条可提取的外貌线索：",
+      "下面用一段小说白描演示从原文到档案的完整过程。点击首屏的“填入示例原文”，就能用同一段文字操作。",
+      "In this example, a woman stands on a windy pier. Her scarf, worn cuffs and chipped lunchbox give the reader a concrete image before the narrator says anything about her personality. The book character generator groups the matching sentences by field. The edited profile below shows how to turn those sentences into concise notes without losing the original evidence.",
+      "Look closely at the scar beside her left eyebrow. Its location is useful for keeping her appearance consistent across chapters. The way it moves when she smiles is useful for a close portrait. Both details come from the same sentence, but they serve different purposes. Keep both in the face field rather than reducing the description to a generic scar.",
     ],
   },
   {
     id: "input-guidance",
     heading: "什么样的描写最容易出好结果",
     paragraphs: [
-      "工具忠实于你给的原文：原文里有具体画面的句子会变成档案，没有画面的句子它不会替你补。所以输入质量直接决定档案质量。",
+      "工具按句匹配常见外貌关键词。聚焦一个人物，写清具体部位、颜色、材质和动作，比堆叠抽象形容词更容易得到可用的档案。",
+      "For an English passage, try: She wore a faded blue coat. A narrow scar crossed her left eyebrow. Her dark hair was tied in a loose bun. She walked with her shoulders tilted forward. Each sentence gives the extractor a recognizable feature, and separating the details makes the resulting fields easier to edit.",
+      "A useful passage does not need to be long. Start with one person and a few visible details. If two characters share a scene, select the sentences about one of them first. This book character creator matches words in the passage rather than resolving who every pronoun refers to. Review sentences that mention another person before keeping them in the profile.",
     ],
   },
   {
     id: "evidence-vs-inference",
     heading: "证据与推断：每个特征都回指原文",
     paragraphs: [
-      "这个页面最重要的原则：档案里的每一条特征，要么是原文的直接引用，要么在引用的基础上明确标注“这是推断”。工具不会混合两者——你随时能分辨“她说过的”和“工具猜的”。",
-      "推断不是坏事。“肩膀微微前倾，像是习惯了赶路的人”里的后半句就是原文自己做的推断，它往往是最有性格的部分。关键在于标注：推断保留推断的位置，证据保留证据的位置，两者不冒充对方。",
+      "提取结果逐条保留匹配的原句。出现“像是”“似乎”“也许”等推测词时，整条结果会标为推断，提醒你复核，而不是自动判定句中哪些细节属实。",
+      "Treat the inference badge as a reading aid, not a verdict. In the sentence ‘Her shoulders were bent as if she carried a heavy burden’, the posture is visible but the burden may be figurative. The phrase ‘as if’ flags the whole sentence. Keep the posture in the profile and decide whether the interpretation belongs in your story notes.",
+      "Editing a field changes the portrait prompts without rewriting the source quote. If you add a detail from a later chapter, remember that the original passage does not establish it. The downloaded sheet keeps the edited profile and the extracted quotations separate so that a collaborator can compare them.",
     ],
   },
   {
     id: "portrait-directions",
     heading: "四张肖像方向怎么选",
     paragraphs: [
-      "同一份角色档案不必只出一张像。四个方向各有用途，先全部看一遍再决定，比一开始就锁定一个方向更省返工。",
+      "同一份档案会得到四段不同侧重的肖像提示词。先确定你最想保留的细节，再对照下面的方向选择。",
+      "Choose the realistic portrait when fabric, skin texture or a familiar expression matters most. Choose the concept sketch when you are still deciding on a silhouette. The scene illustration is a better starting point for a character whose posture, clothing and belongings tell the story. The emotional close-up gives more room to a small change in expression.",
+      "Compare the text before copying a prompt. If a distinguishing detail disappears from one direction, check which profile field contains it. A coat belongs in clothing, while a distinctive smile belongs in facial features. The four prompts deliberately draw on different fields and do not render images on this page.",
     ],
   },
   {
     id: "prompt-vs-profile",
     heading: "通用AI绘图提示词和角色档案的差别",
     paragraphs: [
-      "很多人把“生成角色”和“写提示词”当成同一件事，它们不是。档案是长期资产，提示词是一次性消耗品：",
+      "角色档案记录人物有哪些特征、依据在哪里；绘图提示词则从中选择适合某个画面的信息。",
+      "A generic image prompt might describe a woman in a blue coat under soft light. That is enough to suggest a composition, but it does not tell an illustrator whether the coat is mentioned in the manuscript or invented for the picture. A character profile keeps that distinction available through the source quotations.",
+      "When using an AI novel character generator for a longer project, save the profile as a reference between chapters. You can change the framing of a portrait without changing the character. If the manuscript later introduces a new scar, update the relevant field and keep the new passage with your notes. This makes the novel character generator useful during revision as well as early visual development.",
     ],
   },
   {
