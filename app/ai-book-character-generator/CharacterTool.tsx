@@ -16,6 +16,8 @@ interface ExtractedTrait {
   inferred: boolean;
 }
 
+type DownloadFormat = "markdown" | "json";
+
 const EMPTY_PROFILE: Record<ProfileKey, string> = {
   name: "",
   age: "",
@@ -171,10 +173,13 @@ export default function CharacterTool() {
       "情绪特写，放大一个表情瞬间（如疤痕随笑意牵动），浅景深，其余元素退到焦外",
     ]);
     const prompts = [realistic, sketch, scene, closeup];
-    return portraitDirections.map((direction, index) => ({
-      name: direction.name,
-      prompt: `${prompts[index]}。`,
-    }));
+    return portraitDirections.map((direction, index) => {
+      const body = prompts[index] ?? "根据角色档案各字段生成这段肖像提示词";
+      return {
+        name: direction.name,
+        prompt: `${body}。`,
+      };
+    });
   }, [profile]);
 
   const buildSheet = () => {
@@ -210,8 +215,33 @@ export default function CharacterTool() {
     return lines.join("\n");
   };
 
-  const handleDownload = () => {
-    const blob = new Blob([buildSheet()], { type: "text/markdown;charset=utf-8" });
+  const buildSheetJson = () => ({
+    generatedAt: new Date().toISOString(),
+    sourcePassage: passage.trim(),
+    profile: (Object.keys(toolCopy.profileFields) as ProfileKey[]).reduce<Record<string, string>>(
+      (fields, key) => {
+        fields[key] = profile[key].trim();
+        return fields;
+      },
+      {},
+    ),
+    traits: traits.map((trait, index) => ({
+      order: index + 1,
+      field: trait.field,
+      fieldLabel: trait.fieldLabel,
+      quote: trait.quote,
+      evidenceType: trait.inferred ? "inference" : "direct-quote",
+    })),
+    portraitPrompts,
+    generator: "/ai-book-character-generator",
+  });
+
+  const handleDownload = (format: DownloadFormat) => {
+    const isJson = format === "json";
+    const content = isJson ? JSON.stringify(buildSheetJson(), null, 2) : buildSheet();
+    const blob = new Blob([content], {
+      type: isJson ? "application/json;charset=utf-8" : "text/markdown;charset=utf-8",
+    });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     const safeName =
@@ -220,7 +250,7 @@ export default function CharacterTool() {
         .replace(/[\\/:*?"<>|\s]+/g, "-")
         .replace(/^-+|-+$/g, "") || "character";
     anchor.href = url;
-    anchor.download = `${safeName}-角色设定表.md`;
+    anchor.download = `${safeName}-角色设定表.${isJson ? "json" : "md"}`;
     document.body.appendChild(anchor);
     anchor.click();
     anchor.remove();
@@ -347,11 +377,22 @@ export default function CharacterTool() {
 
       <div className="tool-step">
         <div className="tool-actions">
-          <button type="button" className="tool-primary-button" onClick={handleDownload}>
+          <button
+            type="button"
+            className="tool-primary-button"
+            onClick={() => handleDownload("markdown")}
+          >
             {toolCopy.downloadButton}
           </button>
+          <button
+            type="button"
+            className="tool-ghost-button"
+            onClick={() => handleDownload("json")}
+          >
+            下载 JSON 设定表
+          </button>
           <p className="tool-hint">
-            设定表是 Markdown 纯文本：角色档案、逐条特征与出处、四个方向的提示词都在里面，任何编辑器都能打开。
+            设定表可保存为 Markdown 纯文本或 JSON：角色档案、逐条特征与出处、四个方向的提示词都在里面，任何编辑器都能打开。
           </p>
         </div>
       </div>
