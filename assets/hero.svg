@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <title>角色形象插画：微笑的圆脸角色</title>
+  <defs>
+    <clipPath id="hero-clip">
+      <circle cx="240" cy="240" r="212"/>
+    </clipPath>
+  </defs>
+  <circle cx="240" cy="240" r="212" fill="#fff6d0"/>
+  <g clip-path="url(#hero-clip)">
+    <ellipse cx="240" cy="430" rx="132" ry="18" fill="#ffe07e"/>
+    <path d="M150 470 L150 434 C150 386 188 352 240 352 C292 352 330 386 330 434 L330 470 Z" fill="#ff8a3d" stroke="#2b1d00" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="240" cy="376" r="11" fill="#fff6d0" stroke="#2b1d00" stroke-width="7"/>
+    <circle cx="240" cy="238" r="108" fill="#ffffff" stroke="#2b1d00" stroke-width="10"/>
+    <path d="M134 244 a106 106 0 0 1 212 0 h-14 a14 14 0 0 1 -28 0 h-24 a14 14 0 0 1 -28 0 h-24 a14 14 0 0 1 -28 0 h-24 a14 14 0 0 1 -28 0 h-14 z" fill="#2b1d00"/>
+    <circle cx="204" cy="266" r="11" fill="#2b1d00"/>
+    <circle cx="276" cy="266" r="11" fill="#2b1d00"/>
+    <circle cx="208" cy="262" r="3.5" fill="#ffffff"/>
+    <circle cx="280" cy="262" r="3.5" fill="#ffffff"/>
+    <circle cx="176" cy="288" r="15" fill="#ffbd9e" opacity="0.8"/>
+    <circle cx="304" cy="288" r="15" fill="#ffbd9e" opacity="0.8"/>
+    <path d="M210 298 Q240 322 270 298" fill="none" stroke="#2b1d00" stroke-width="9" stroke-linecap="round"/>
+    <path d="M118 126 L122 138 L134 142 L122 146 L118 158 L114 146 L102 142 L114 138 Z" fill="#ff8a3d"/>
+    <path d="M372 318 L375 327 L384 330 L375 333 L372 342 L369 333 L360 330 L369 327 Z" fill="#ffb020"/>
+    <circle cx="352" cy="122" r="7" fill="#ff8a3d" opacity="0.9"/>
+    <circle cx="138" cy="330" r="6" fill="#2b1d00" opacity="0.85"/>
+  </g>
+  <circle cx="240" cy="240" r="212" fill="none" stroke="#2b1d00" stroke-width="10"/>
+</svg>
