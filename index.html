@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='description' content='写下你心中的角色，一键开始生成'>
+  <title>角色生成</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      min-height: 100%;
+      background: #f7c948;
+      color: #4a3b00;
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .panel { width: 100%; max-width: 520px; text-align: center; }
+    .hero { width: 148px; height: 148px; display: block; margin: 0 auto 12px; }
+    h1 { font-size: 28px; letter-spacing: 2px; margin-bottom: 6px; }
+    .sub { font-size: 15px; margin-bottom: 20px; }
+    .field { text-align: left; }
+    label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    textarea {
+      width: 100%;
+      min-height: 116px;
+      padding: 12px 14px;
+      font: inherit;
+      font-size: 15px;
+      color: #4a3b00;
+      background: #fffbe0;
+      border: 2px solid #4a3b00;
+      border-radius: 12px;
+      resize: vertical;
+    }
+    textarea:focus { outline: 3px solid #a87f00; outline-offset: 2px; }
+    #start-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 20px;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #f7c948;
+      background: #4a3b00;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    #start-btn:hover { background: #33290a; }
+    #start-btn:focus-visible { outline: 3px solid #33290a; outline-offset: 3px; }
+    #status { min-height: 22px; margin-top: 10px; font-size: 14px; }
+    @media (max-height: 620px) {
+      .hero { width: 96px; height: 96px; margin-bottom: 8px; }
+      h1 { font-size: 22px; }
+      .sub { margin-bottom: 12px; }
+      textarea { min-height: 84px; }
+    }
+  </style>
+</head>
+<body>
+  <main class='panel'>
+    <svg class='hero' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg' role='img' aria-label='可爱的卡通角色插画'>
+      <rect x='8' y='8' width='184' height='184' rx='42' fill='#fff7d6' stroke='#4a3b00' stroke-width='6'/>
+      <path d='M100 46 q10 -18 24 -12' fill='none' stroke='#4a3b00' stroke-width='6' stroke-linecap='round'/>
+      <circle cx='100' cy='112' r='52' fill='#ffe28a' stroke='#4a3b00' stroke-width='6'/>
+      <circle cx='82' cy='104' r='7' fill='#4a3b00'/>
+      <circle cx='118' cy='104' r='7' fill='#4a3b00'/>
+      <circle cx='72' cy='124' r='9' fill='#ffb0a0' opacity='0.85'/>
+      <circle cx='128' cy='124' r='9' fill='#ffb0a0' opacity='0.85'/>
+      <path d='M82 128 q18 16 36 0' fill='none' stroke='#4a3b00' stroke-width='6' stroke-linecap='round'/>
+    </svg>
+    <h1>开始创造你的角色</h1>
+    <p class='sub'>写下你心中的角色描述，剩下的交给我们</p>
+    <div class='field'>
+      <label for='character-desc'>角色描述</label>
+      <textarea id='character-desc' name='character-desc' placeholder='例如：一位喜欢星空的少年画家，性格温柔，随身带着一本速写本…'></textarea>
+    </div>
+    <button id='start-btn' type='button'>开始生成</button>
+    <p id='status' role='status' aria-live='polite'></p>
+  </main>
+  <script>
+    (function () {
+      var button = document.getElementById('start-btn');
+      var input = document.getElementById('character-desc');
+      var status = document.getElementById('status');
+      button.addEventListener('click', function () {
+        if (!input.value.trim()) {
+          status.textContent = '请先输入角色描述，再开始生成';
+          input.focus();
+          return;
+        }
+        status.textContent = '已收到角色描述，开始生成…';
+      });
+      input.addEventListener('input', function () {
+        if (status.textContent) { status.textContent = ''; }
+      });
+    })();
+  </script>
+</body>
+</html>
