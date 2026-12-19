@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCharacter · 用一句话生成你的角色</title>
+<meta name="description" content="在 NCharacter 用一句话描述你心中的角色，点击「开始生成」，让角色跃然眼前。">
+<style>
+:root{
+  --bg:#ffd93b;
+  --ink:#2b1d00;
+  --ink-soft:#5f4f0a;
+  --card:#ffffff;
+  --accent:#ff8a3d;
+  --button:#1f1f1f;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.5;
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  max-width:1080px;margin:0 auto;padding:14px 24px;
+}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px}
+.logo-dot{color:var(--accent)}
+.tagline{font-size:13px;color:var(--ink-soft)}
+.hero{
+  max-width:1080px;margin:0 auto;padding:8px 24px 32px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  min-height:calc(100vh - 112px);
+  min-height:calc(100svh - 112px);
+}
+.art{order:-1;margin:0}
+.art img{display:block;width:min(44vw,150px);height:auto}
+.panel{width:100%;max-width:560px;text-align:center}
+h1{margin:0 0 10px;font-size:clamp(26px,6vw,40px);line-height:1.2;letter-spacing:.5px}
+.sub{margin:0 auto 20px;max-width:30em;font-size:clamp(14px,3.4vw,17px);color:var(--ink-soft)}
+.composer{display:flex;flex-direction:column;gap:14px}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+textarea{
+  width:100%;min-height:96px;padding:14px 16px;
+  font:inherit;color:var(--ink);background:var(--card);
+  border:2px solid var(--ink);border-radius:var(--radius);
+  resize:vertical;
+}
+textarea::placeholder{color:#6b5b2a}
+.primary{
+  width:100%;padding:15px 24px;font:inherit;font-size:18px;font-weight:700;letter-spacing:4px;
+  color:#fff;background:var(--button);border:2px solid var(--button);
+  border-radius:var(--radius);cursor:pointer;
+}
+.primary:active{transform:translateY(1px)}
+.hint{margin:0;min-height:1.5em;font-size:14px;color:var(--ink-soft)}
+footer{max-width:1080px;margin:0 auto;padding:0 24px 20px;text-align:center;font-size:12px;color:var(--ink-soft)}
+:focus-visible{outline:3px solid var(--button);outline-offset:2px}
+@media (min-width:760px){
+  .hero{flex-direction:row;gap:56px;padding:24px 32px 32px}
+  .art{order:1}
+  .art img{width:min(36vw,400px)}
+  .panel{order:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="logo">NCharacter<span class="logo-dot">.</span></span>
+  <span class="tagline">ncharacter.online</span>
+</header>
+<main class="hero">
+  <section class="panel">
+    <h1>描述你心中的角色</h1>
+    <p class="sub">一句话写下 TA 的性格、外形或身份，交给 NCharacter，让角色跃然眼前。</p>
+    <form id="generate-form" class="composer" novalidate>
+      <label class="visually-hidden" for="character-desc">角色描述</label>
+      <textarea id="character-desc" name="character-desc" rows="4" placeholder="例如：一位披蓝色斗篷、勇敢又有点冒失的少年冒险家……" aria-describedby="hint"></textarea>
+      <button type="submit" class="primary">开始生成</button>
+      <p class="hint" id="hint" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <figure class="art">
+    <img src="assets/hero.svg" alt="角色形象插画：微笑的圆脸角色" width="400" height="400">
+  </figure>
+</main>
+<footer>© ncharacter.online · NCharacter</footer>
+<script>
+(function(){
+  var form=document.getElementById('generate-form');
+  var input=document.getElementById('character-desc');
+  var hint=document.getElementById('hint');
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    var value=input.value.trim();
+    if(!value){
+      hint.textContent='请先输入一句角色描述';
+      input.focus();
+      return;
+    }
+    hint.textContent='已收到角色描述，开始生成……';
+  });
+})();
+</script>
+</body>
+</html>
