@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang='zh-CN'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>NCharacter · 一句话生成角色</title>
+  <meta name='description' content='描述你想要的角色，点击「开始生成」，把一句话变成完整的角色设定。'>
+  <style>
+    :root {
+      --bg: #ffd84d;
+      --panel: #fffdf2;
+      --ink: #3a2e08;
+      --accent: #ffb020;
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 2.5vh, 26px);
+      max-width: 680px;
+      margin: 0 auto;
+      padding: clamp(24px, 5vw, 48px);
+      text-align: center;
+    }
+    .hero-art {
+      display: block;
+      width: clamp(170px, 42vw, 250px);
+      height: auto;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 5.5vw, 2.5rem);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+    .sub {
+      margin: 0;
+      max-width: 34em;
+      font-size: clamp(0.95rem, 2.6vw, 1.1rem);
+      opacity: 0.85;
+    }
+    .prompt {
+      width: 100%;
+      max-width: 560px;
+      text-align: left;
+    }
+    .prompt label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .prompt textarea {
+      width: 100%;
+      min-height: clamp(96px, 16vh, 140px);
+      padding: 14px 16px;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+      resize: vertical;
+    }
+    .prompt textarea::placeholder { color: #7a6a3a; }
+    .cta {
+      width: 100%;
+      margin-top: 16px;
+      padding: 15px 32px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: #ffe066;
+      font: inherit;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(58, 46, 8, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cta:hover { transform: translateY(-2px); }
+    .cta:active { transform: translateY(1px); box-shadow: 0 2px 0 rgba(58, 46, 8, 0.25); }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    @media (max-width: 520px) {
+      .hero { padding: 28px 20px; }
+      .hero-art { width: min(46vw, 180px); }
+      .cta { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class='hero'>
+    <svg class='hero-art' viewBox='0 0 260 260' role='img' aria-label='角色插画：一只举着星星、开心微笑的圆脸小猫'>
+      <circle cx='130' cy='136' r='118' fill='#fff6de'/>
+      <path d='M44 112 H64 M44 126 H64' fill='none' stroke='#3a2e08' stroke-width='4' stroke-linecap='round'/>
+      <path d='M216 112 H196 M216 126 H196' fill='none' stroke='#3a2e08' stroke-width='4' stroke-linecap='round'/>
+      <path d='M84 78 L100 34 L124 70 Z' fill='#fffbef' stroke='#3a2e08' stroke-width='5' stroke-linejoin='round'/>
+      <path d='M176 78 L160 34 L136 70 Z' fill='#fffbef' stroke='#3a2e08' stroke-width='5' stroke-linejoin='round'/>
+      <path d='M95 60 L101 42 L110 56 Z' fill='#ffb3a3'/>
+      <path d='M165 60 L159 42 L150 56 Z' fill='#ffb3a3'/>
+      <circle cx='130' cy='118' r='64' fill='#fffbef' stroke='#3a2e08' stroke-width='6'/>
+      <ellipse cx='92' cy='138' rx='9' ry='6' fill='#ffb0a6'/>
+      <ellipse cx='168' cy='138' rx='9' ry='6' fill='#ffb0a6'/>
+      <circle cx='107' cy='116' r='7' fill='#3a2e08'/>
+      <circle cx='153' cy='116' r='7' fill='#3a2e08'/>
+      <circle cx='110' cy='113' r='2.2' fill='#ffffff'/>
+      <circle cx='156' cy='113' r='2.2' fill='#ffffff'/>
+      <path d='M119 136 Q130 147 141 136' fill='none' stroke='#3a2e08' stroke-width='5' stroke-linecap='round'/>
+      <rect x='100' y='186' width='60' height='46' rx='20' fill='#fffbef' stroke='#3a2e08' stroke-width='6'/>
+      <ellipse cx='114' cy='234' rx='12' ry='8' fill='#fffbef' stroke='#3a2e08' stroke-width='6'/>
+      <ellipse cx='146' cy='234' rx='12' ry='8' fill='#fffbef' stroke='#3a2e08' stroke-width='6'/>
+      <path d='M98 202 Q76 192 71 168' fill='none' stroke='#3a2e08' stroke-width='10' stroke-linecap='round'/>
+      <circle cx='70' cy='162' r='9' fill='#fffbef' stroke='#3a2e08' stroke-width='5'/>
+      <path d='M162 202 Q184 192 189 166' fill='none' stroke='#3a2e08' stroke-width='10' stroke-linecap='round'/>
+      <circle cx='190' cy='160' r='9' fill='#fffbef' stroke='#3a2e08' stroke-width='5'/>
+      <polygon points='190,114 194.7,127.5 209,127.8 197.6,136.5 201.8,150.2 190,142 178.2,150.2 182.4,136.5 171,127.8 185.3,127.5' fill='#ffb020' stroke='#3a2e08' stroke-width='4' stroke-linejoin='round'/>
+      <circle cx='216' cy='104' r='3' fill='#ffb020'/>
+      <circle cx='168' cy='98' r='2.5' fill='#ffb020'/>
+    </svg>
+    <h1>一句话，生成你的专属角色</h1>
+    <p class='sub'>描述角色的外观、性格和小故事，剩下的交给 NCharacter。</p>
+    <form class='prompt' action='#' onsubmit='return false'>
+      <label for='character-desc'>角色描述</label>
+      <textarea id='character-desc' name='character-desc' placeholder='例如：一位住在云端、喜欢收集星星的猫耳魔法少女，性格温柔又爱冒险…' autocomplete='off'></textarea>
+      <button class='cta' type='submit'>开始生成</button>
+    </form>
+  </main>
+</body>
+</html>
