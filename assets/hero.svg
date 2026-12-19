@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="角色配图占位插画，可替换为正式素材">
+  <rect width="480" height="320" rx="18" fill="#ffffff" />
+  <circle cx="238" cy="120" r="54" fill="#3b2f00" />
+  <path d="M148 268c0-50 40-86 90-86s90 36 90 86z" fill="#3b2f00" />
+  <circle cx="220" cy="114" r="7" fill="#ffffff" />
+  <circle cx="256" cy="114" r="7" fill="#ffffff" />
+  <path d="M220 140q18 14 36 0" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />
+  <path d="M330 66l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" fill="#ffd700" />
+  <path d="M136 84l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#ffd700" />
+</svg>
