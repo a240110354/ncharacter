@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>角色工坊</title>
+  <style>
+    :root {
+      --yellow: #ffd400;
+      --ink: #2b2118;
+      --cream: #fffdf3;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html {
+      height: 100%;
+    }
+    body {
+      min-height: 100vh;
+      background-color: var(--yellow);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      padding: 24px 20px;
+    }
+    .hero {
+      margin: auto;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 26px;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+    .hero-art {
+      width: 190px;
+      max-width: 55vw;
+      height: auto;
+      margin-bottom: 20px;
+    }
+    .field {
+      width: 100%;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    .field label {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .field textarea {
+      width: 100%;
+      min-height: 104px;
+      padding: 12px 14px;
+      font-size: 16px;
+      line-height: 1.5;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      resize: vertical;
+    }
+    .field textarea:focus {
+      outline: 3px solid #ffffff;
+    }
+    .start-btn {
+      width: 100%;
+      padding: 14px 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-indent: 4px;
+      color: var(--yellow);
+      background: var(--ink);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .start-btn:hover {
+      opacity: 0.9;
+    }
+    @media (max-width: 380px) {
+      .hero h1 {
+        font-size: 22px;
+      }
+      .hero-art {
+        width: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <h1>角色工坊</h1>
+    <svg class="hero-art" viewBox="0 0 200 180" role="img" aria-label="小猫角色配图" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="38,62 28,12 78,42" fill="#5a3d2b" stroke="#2b2118" stroke-width="4" stroke-linejoin="round" />
+      <polygon points="162,62 172,12 122,42" fill="#5a3d2b" stroke="#2b2118" stroke-width="4" stroke-linejoin="round" />
+      <polygon points="44,52 38,26 66,42" fill="#ffb3c1" />
+      <polygon points="156,52 162,26 134,42" fill="#ffb3c1" />
+      <ellipse cx="100" cy="102" rx="76" ry="64" fill="#5a3d2b" stroke="#2b2118" stroke-width="4" />
+      <path d="M84 44 q16 -10 32 0" stroke="#2b2118" stroke-width="5" fill="none" stroke-linecap="round" />
+      <circle cx="72" cy="96" r="10" fill="#fffdf3" />
+      <circle cx="128" cy="96" r="10" fill="#fffdf3" />
+      <circle cx="74" cy="98" r="5" fill="#2b2118" />
+      <circle cx="126" cy="98" r="5" fill="#2b2118" />
+      <circle cx="76.5" cy="95.5" r="1.6" fill="#ffffff" />
+      <circle cx="128.5" cy="95.5" r="1.6" fill="#ffffff" />
+      <polygon points="100,116 92,107 108,107" fill="#ff8fa3" />
+      <path d="M100 116 q-7 11 -17 6 M100 116 q7 11 17 6" stroke="#fffdf3" stroke-width="3.5" fill="none" stroke-linecap="round" />
+      <path d="M34 100 h-20 M36 110 l-19 6 M166 100 h20 M164 110 l19 6" stroke="#fffdf3" stroke-width="3" stroke-linecap="round" />
+      <ellipse cx="58" cy="118" rx="9" ry="5" fill="#ff8fa3" opacity="0.55" />
+      <ellipse cx="142" cy="118" rx="9" ry="5" fill="#ff8fa3" opacity="0.55" />
+    </svg>
+    <div class="field">
+      <label for="role-desc">角色描述</label>
+      <textarea id="role-desc" name="role-desc" placeholder="例如：一只会说话的橘猫骑士，喜欢冒险…"></textarea>
+    </div>
+    <button class="start-btn" type="button">开始生成</button>
+  </main>
+</body>
+</html>
