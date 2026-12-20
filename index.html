@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ncharacter · AI 角色生成</title>
+  <meta name="description" content="输入角色描述，一键开始生成你的角色。">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background-color: #ffd400;
+      color: #1f1f1f;
+      font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      display: flex;
+    }
+    .hero {
+      margin: auto;
+      width: min(92vw, 560px);
+      padding: clamp(24px, 6vh, 64px) 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: clamp(14px, 3.5vh, 26px);
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(26px, 6vw, 40px);
+      letter-spacing: 0.02em;
+    }
+    .hero-art {
+      width: min(52vw, 200px);
+      height: auto;
+      display: block;
+    }
+    .generator {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(12px, 3vh, 20px);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    #character-desc {
+      width: 100%;
+      min-height: clamp(88px, 16vh, 120px);
+      padding: 14px 16px;
+      border: 2px solid #1f1f1f;
+      border-radius: 14px;
+      background: #ffffff;
+      color: #1f1f1f;
+      font: inherit;
+      line-height: 1.5;
+      resize: vertical;
+    }
+    #character-desc:focus {
+      outline: 3px solid #1f1f1f;
+      outline-offset: 2px;
+    }
+    #start-generate {
+      width: min(100%, 320px);
+      padding: 14px 24px;
+      border: 2px solid #1f1f1f;
+      border-radius: 999px;
+      background: #1f1f1f;
+      color: #ffd400;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #start-generate:focus {
+      outline: 3px solid #1f1f1f;
+      outline-offset: 3px;
+    }
+    @media (max-width: 480px) {
+      .hero-art { width: min(64vw, 180px); }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero">
+    <h1>AI 角色生成</h1>
+    <svg class="hero-art" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="角色配图：一位微笑的可爱角色">
+      <ellipse cx="120" cy="226" rx="76" ry="10" fill="rgba(0,0,0,0.14)"/>
+      <path d="M66 214 q0-56 54-56 q54 0 54 56 z" fill="#ffffff" stroke="#1f1f1f" stroke-width="5"/>
+      <path d="M74 176 q-20 4 -26 20" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linecap="round"/>
+      <path d="M166 176 q20 4 26 20" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="120" cy="104" r="60" fill="#ffe9d6" stroke="#1f1f1f" stroke-width="5"/>
+      <path d="M60 100 q6-58 60-58 q54 0 60 58 q-22-28-60-28 q-38 0-60 28 z" fill="#3b2a20"/>
+      <circle cx="98" cy="112" r="7" fill="#1f1f1f"/>
+      <circle cx="142" cy="112" r="7" fill="#1f1f1f"/>
+      <circle cx="84" cy="130" r="8" fill="#ff9d9d" opacity="0.7"/>
+      <circle cx="156" cy="130" r="8" fill="#ff9d9d" opacity="0.7"/>
+      <path d="M106 136 q14 14 28 0" fill="none" stroke="#1f1f1f" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <form class="generator">
+      <label class="sr-only" for="character-desc">角色描述</label>
+      <textarea id="character-desc" name="character-desc" placeholder="角色描述"></textarea>
+      <button id="start-generate" type="button">开始生成</button>
+    </form>
+  </main>
+</body>
+</html>
