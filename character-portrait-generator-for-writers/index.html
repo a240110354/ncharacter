@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Character Portrait Generator for Writers — Legacy Preview</title>
+  <link rel="canonical" href="https://ncharacter.online/character-portrait-generator-for-writers">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="preview-flag">Legacy Preview — not indexed, pending owner review</p>
+      <h1 class="display">Character Portrait Generator for Writers</h1>
+      <p class="lede">Turn a passage of prose into an editable character profile, then a portrait.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <ol class="stage-nav" aria-label="Workflow stages">
+      <li class="stage-nav-item is-active" id="stage-tab-text"><span class="stage-num">1</span> Text</li>
+      <li class="stage-nav-item" id="stage-tab-profile"><span class="stage-num">2</span> Profile</li>
+      <li class="stage-nav-item" id="stage-tab-image"><span class="stage-num">3</span> Image</li>
+    </ol>
+
+    <section class="stage" id="stage-text" aria-labelledby="stage-tab-text">
+      <h2 class="display display-md">Paste your text</h2>
+      <div class="stage-body">
+        <!-- Stage 1: source text input. Tool logic attaches in a follow-up task. -->
+        <textarea id="source-text" class="input-text" rows="10"
+          placeholder="Paste a novel excerpt or character description here…"></textarea>
+        <p class="hint" id="source-text-status"></p>
+        <button type="button" class="btn btn-primary" id="extract-btn" disabled>Extract profile</button>
+      </div>
+    </section>
+
+    <section class="stage is-hidden" id="stage-profile" aria-labelledby="stage-tab-profile">
+      <h2 class="display display-md">Editable profile</h2>
+      <div class="stage-body">
+        <!-- Stage 2: editable profile with quote/inference provenance; wired by the extraction task. -->
+        <p class="hint">Quotes are shown verbatim from your text; inferences are marked. Missing fields are never fabricated.</p>
+        <div id="profile-fields"></div>
+      </div>
+    </section>
+
+    <section class="stage is-hidden" id="stage-image" aria-labelledby="stage-tab-image">
+      <h2 class="display display-md">Portrait</h2>
+      <div class="stage-body">
+        <!-- Stage 3: portrait generation, lock, and PNG exports; wired by the image task. -->
+        <div id="portrait-area"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="generate-btn">Generate portrait</button>
+          <button type="button" class="btn" id="upload-btn" disabled>Upload image</button>
+          <button type="button" class="btn" id="download-portrait-btn" disabled>Download portrait</button>
+          <button type="button" class="btn" id="download-card-btn" disabled>Download PNG character card</button>
+        </div>
+        <p class="hint" id="image-status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Preview build for owner review. Production canonical: https://ncharacter.online/character-portrait-generator-for-writers</p>
+    </div>
+  </footer>
+</body>
+</html>
